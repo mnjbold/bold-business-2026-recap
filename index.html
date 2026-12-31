@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Museum of Bold Momentum — Bold Business 2026 Recap</title>
+<meta name="description" content="An interactive museum-style 2026 business recap celebrating Bold Business's journey to becoming an AI agentic-native business.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23001654'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2306E5EC' font-family='sans-serif' font-weight='700' font-size='32'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/colors_and_type.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bb-white);
+    color: var(--bb-black);
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    padding-bottom: 0;
+  }
+
+  /* ---------- Sticky Museum Header ---------- */
+  .museum-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(0, 22, 84, 0.94);
+    border-bottom: 1px solid rgba(6, 229, 236, 0.22);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .museum-nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+  .nav-brand img {
+    height: 28px;
+    width: auto;
+    display: block;
+  }
+  .nav-divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(255,255,255,0.22);
+  }
+  .nav-exhibit-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bb-secondary);
+  }
+  .nav-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .nav-dot:hover {
+    border-color: var(--bb-secondary);
+    color: var(--bb-white);
+  }
+  .nav-dot.active {
+    background: var(--bb-primary);
+    border-color: var(--bb-secondary);
+    color: var(--bb-white);
+    font-weight: 600;
+  }
+  .scroll-rail {
+    height: 3px;
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+  }
+  .scroll-rail-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--bb-primary), var(--bb-secondary));
+    transition: width 0.12s linear;
+  }
+
+  /* ---------- Foyer Hero ---------- */
+  .foyer {
+    position: relative;
+    min-height: 100vh;
+    background: radial-gradient(1200px 680px at 80% 18%, #002CA7 0%, #0b1f44 48%, #001654 100%);
+    color: var(--bb-white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 112px 24px 72px;
+    overflow: hidden;
+  }
+  #foyer-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.72;
+  }
+  .foyer-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    pointer-events: none;
+  }
+  .foyer-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .foyer-logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .foyer-logo {
+    height: 44px;
+    width: auto;
+    display: block;
+  }
+  .accession-pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(6, 229, 236, 0.45);
+    color: var(--bb-secondary);
+    background: rgba(0, 22, 84, 0.65);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bb-secondary);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  .foyer-kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bb-secondary);
+    margin: 0 0 14px;
+  }
+  .foyer h1 {
+    font-family: 'Spline Sans', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin: 0 0 22px;
+    max-width: 860px;
+  }
+  .foyer h1 span {
+    color: var(--bb-secondary);
+  }
+  .foyer-lead {
+    font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+    color: rgba(255,255,255,0.86);
+    max-width: 680px;
+    margin: 0 0 36px;
+  }
+  .foyer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+  .btn-primary {
+    background: var(--bb-secondary);
+    color: #001654;
+    border: none;
+    border-radius: 6px;
+    padding: 15px 28px;
+    font-family: 'Spline Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 10px 28px rgba(6, 229, 236, 0.25);
+  }
+  .btn-primary:hover {
+    background: #3BF0F5;
+    transform: translateY(-2px);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--bb-white);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 6px;
+    padding: 14px 24px;
+    font-family: 'Spline Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .btn-secondary:hover {
+    border-color: var(--bb-secondary);
+    background: rgba(6, 229, 236, 0.08);
+  }
+  .sound-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.68);
+    letter-spacing: 0.04em;
+  }
+
+  /* Gallery Floor Map Strip */
+  .floor-map {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.16);
+    padding-top: 24px;
+  }
+  .floor-tile {
+    text-align: left;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 12px 14px;
+    color: var(--bb-white);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: block;
+  }
+  .floor-tile:hover {
+    background: rgba(0, 59, 223, 0.35);
+    border-color: var(--bb-secondary);
+    transform: translateY(-2px);
+  }
+  .floor-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--bb-secondary);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .floor-name {
+    font-family: 'Spline Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  /* ---------- Gallery Section System ---------- */
+  section[data-room] { scroll-margin-top: 68px; }
+  .foyer h1, .foyer h2, .foyer h3,
+  .gallery--dark h1, .gallery--dark h2, .gallery--dark h3, .gallery--dark h4,
+  .plinth--navy h1, .plinth--navy h2, .plinth--navy h3, .plinth--navy h4,
+  .flow-wrap h4,
+  .finale h1, .finale h2, .finale h3 { color: #FFFFFF; }
+  .gallery {
+    padding: 96px 24px;
+    position: relative;
+    border-bottom: 1px solid var(--bb-gray-200);
+  }
+  .gallery--light {
+    background: var(--bb-white);
+    color: var(--bb-black);
+  }
+  .gallery--dark {
+    background: linear-gradient(160deg, #001654 0%, #0b1f44 58%, #002386 100%);
+    color: var(--bb-white);
+    border-bottom-color: rgba(6, 229, 236, 0.16);
+  }
+  .gallery-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .gallery-inner.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .exhibit-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+  .exhibit-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .acc-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 4px;
+  }
+  .gallery--light .acc-tag {
+    background: var(--bb-primary-light);
+    color: var(--bb-primary-dark);
+    border: 1px solid var(--bb-primary-light-ac);
+  }
+  .gallery--dark .acc-tag {
+    background: rgba(6, 229, 236, 0.12);
+    color: var(--bb-secondary);
+    border: 1px solid rgba(6, 229, 236, 0.35);
+  }
+  .quarter-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.72;
+  }
+  .exhibit-title {
+    font-family: 'Spline Sans', sans-serif;
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin: 0 0 12px;
+  }
+  .exhibit-sub {
+    font-size: 1.06rem;
+    max-width: 680px;
+    margin: 0;
+  }
+  .gallery--light .exhibit-sub { color: var(--bb-gray-700); }
+  .gallery--dark .exhibit-sub { color: rgba(255,255,255,0.82); }
+
+  /* Per-Exhibit Audio Guide Button */
+  .listen-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-family: 'Spline Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .gallery--light .listen-btn {
+    background: #001654;
+    color: var(--bb-white);
+    border: 1px solid #001654;
+  }
+  .gallery--light .listen-btn:hover {
+    background: var(--bb-primary);
+    border-color: var(--bb-primary);
+  }
+  .gallery--dark .listen-btn {
+    background: rgba(6, 229, 236, 0.14);
+    color: var(--bb-secondary);
+    border: 1px solid rgba(6, 229, 236, 0.45);
+  }
+  .gallery--dark .listen-btn:hover {
+    background: var(--bb-secondary);
+    color: #001654;
+  }
+  .listen-btn.speaking {
+    background: var(--bb-primary) !important;
+    color: var(--bb-white) !important;
+    border-color: var(--bb-secondary) !important;
+  }
+  .eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 14px;
+  }
+  .eq-bars span {
+    width: 3px;
+    height: 5px;
+    background: currentColor;
+    border-radius: 1px;
+  }
+  .listen-btn.speaking .eq-bars span {
+    animation: eq 0.65s infinite ease-in-out alternate;
+  }
+  .listen-btn.speaking .eq-bars span:nth-child(2) { animation-delay: 0.18s; }
+  .listen-btn.speaking .eq-bars span:nth-child(3) { animation-delay: 0.34s; }
+  @keyframes eq {
+    from { height: 4px; }
+    to { height: 14px; }
+  }
+
+  /* ---------- Exhibit 01: AI Leap Plinth ---------- */
+  .leap-stage {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 28px;
+    margin-bottom: 28px;
+  }
+  .plinth {
+    border-radius: 10px;
+    padding: 28px;
+    position: relative;
+  }
+  .gallery--light .plinth {
+    background: #F5F7FC;
+    border: 1px solid #D9E2FA;
+  }
+  .gallery--dark .plinth {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .plinth--navy {
+    background: #001654 !important;
+    color: var(--bb-white);
+    border: 1px solid #003BDF !important;
+  }
+  .leap-toggle {
+    display: inline-flex;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.22);
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .leap-toggle button {
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    border: none;
+    padding: 8px 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .leap-toggle button.active {
+    background: var(--bb-secondary);
+    color: #001654;
+    font-weight: 600;
+  }
+  .big-counter-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .big-counter {
+    font-family: 'Spline Sans', sans-serif;
+    font-size: clamp(3.4rem, 7vw, 5.2rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--bb-secondary);
+    letter-spacing: -0.04em;
+  }
+  .big-counter-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .leap-caption {
+    font-size: 15px;
+    color: rgba(255,255,255,0.86);
+    margin: 0 0 18px;
+  }
+  .constellation-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .node-cell {
+    aspect-ratio: 1;
+    border-radius: 5px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.14);
+    transition: all 0.35s ease;
+    position: relative;
+  }
+  .node-cell.early {
+    background: var(--bb-primary);
+    border-color: #6B8EFF;
+  }
+  .node-cell.lit {
+    background: var(--bb-secondary);
+    border-color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(6, 229, 236, 0.45);
+    transform: scale(1.04);
+  }
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  /* ---------- Tap-to-Reveal Curator Cards ---------- */
+  .card-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .card-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .curator-card {
+    border-radius: 8px;
+    padding: 22px;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    display: block;
+  }
+  .gallery--light .curator-card {
+    background: var(--bb-white);
+    border: 1px solid #D9E2FA;
+    color: var(--bb-black);
+  }
+  .gallery--light .curator-card:hover,
+  .gallery--light .curator-card.open {
+    border-color: var(--bb-primary);
+    box-shadow: 0 10px 26px rgba(0, 59, 223, 0.08);
+    transform: translateY(-2px);
+  }
+  .gallery--dark .curator-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: var(--bb-white);
+  }
+  .gallery--dark .curator-card:hover,
+  .gallery--dark .curator-card.open {
+    border-color: var(--bb-secondary);
+    background: rgba(0, 59, 223, 0.22);
+    transform: translateY(-2px);
+  }
+  .curator-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .curator-kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .gallery--light .curator-kicker { color: var(--bb-primary); }
+  .gallery--dark .curator-kicker { color: var(--bb-secondary); }
+  .curator-plus {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .gallery--light .curator-plus { background: var(--bb-primary-light); color: var(--bb-primary); }
+  .gallery--dark .curator-plus { background: rgba(6,229,236,0.14); color: var(--bb-secondary); }
+  .curator-card.open .curator-plus { transform: rotate(45deg); }
+  .curator-card h3 {
+    font-family: 'Spline Sans', sans-serif;
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin: 0 0 6px;
+    line-height: 1.25;
+  }
+  .curator-teaser {
+    font-size: 0.93rem;
+    margin: 0;
+    opacity: 0.82;
+  }
+  .curator-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, margin-top 0.35s ease, opacity 0.35s ease;
+    opacity: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .curator-card.open .curator-detail {
+    max-height: 360px;
+    margin-top: 14px;
+    padding-top: 14px;
+    opacity: 1;
+    border-top: 1px dashed currentColor;
+    border-top-color: rgba(147,147,147,0.35);
+  }
+
+  /* ---------- Interactive Specimen Tabs (Exhibit 02) ---------- */
+  .spec-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .spec-tab {
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.8);
+    transition: all 0.2s ease;
+  }
+  .spec-tab.active {
+    background: var(--bb-secondary);
+    color: #001654;
+    border-color: var(--bb-secondary);
+    font-weight: 600;
+  }
+  .spec-panel { display: none; }
+  .spec-panel.active { display: block; }
+
+  .jr-console {
+    background: #071336;
+    border: 1px solid rgba(6, 229, 236, 0.32);
+    border-radius: 8px;
+    padding: 22px;
+  }
+  .jr-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .jr-chip {
+    background: rgba(0, 59, 223, 0.35);
+    border: 1px solid rgba(6, 229, 236, 0.38);
+    color: var(--bb-white);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'IBM Plex Sans', sans-serif;
+    transition: all 0.2s ease;
+  }
+  .jr-chip:hover, .jr-chip.active {
+    background: var(--bb-secondary);
+    color: #001654;
+    font-weight: 600;
+  }
+  .jr-output {
+    background: rgba(255,255,255,0.06);
+    border-left: 3px solid var(--bb-secondary);
+    padding: 14px 16px;
+    border-radius: 0 6px 6px 0;
+    font-size: 14px;
+    color: rgba(255,255,255,0.92);
+    min-height: 76px;
+  }
+
+  /* ---------- Stats Strip ---------- */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .stat-box {
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .gallery--dark .stat-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .gallery--light .stat-box {
+    background: #F5F7FC;
+    border: 1px solid #D9E2FA;
+  }
+  .stat-val {
+    font-family: 'Spline Sans', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .gallery--dark .stat-val { color: var(--bb-secondary); }
+  .gallery--light .stat-val { color: var(--bb-primary); }
+  .stat-lbl {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+  }
+
+  /* ---------- Signal Flow SVG (Exhibit 03) ---------- */
+  .flow-wrap {
+    background: #001654;
+    border-radius: 10px;
+    padding: 26px;
+    color: var(--bb-white);
+    margin-bottom: 24px;
+    overflow-x: auto;
+  }
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    min-width: 620px;
+  }
+  .flow-node {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(6, 229, 236, 0.3);
+    border-radius: 8px;
+    padding: 16px;
+    position: relative;
+  }
+  .flow-step-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--bb-secondary);
+    margin-bottom: 6px;
+  }
+  .flow-node h4 {
+    font-family: 'Spline Sans', sans-serif;
+    font-size: 15px;
+    margin: 0 0 6px;
+  }
+  .flow-node p {
+    font-size: 13px;
+    margin: 0;
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* ---------- Passion Struck Ledger (Exhibit 05) ---------- */
+  .ps-bar-track {
+    height: 18px;
+    background: #E6EBFC;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    margin: 18px 0 12px;
+  }
+  .ps-seg-1 {
+    width: 30.2%;
+    background: var(--bb-primary);
+    transition: width 0.8s ease;
+  }
+  .ps-seg-2 {
+    width: 23.4%;
+    background: #001654;
+    transition: width 0.8s ease;
+  }
+  .ps-seg-3 {
+    width: 46.4%;
+    background: var(--bb-secondary);
+    transition: width 0.8s ease;
+  }
+
+  /* ---------- Holiday Card Showcase (Exhibit 06) ---------- */
+  .artifact-feature {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .artifact-frame {
+    background: #071336;
+    border: 1px solid rgba(6, 229, 236, 0.35);
+    border-radius: 10px;
+    padding: 28px;
+    text-align: left;
+  }
+  .ext-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 12px 20px;
+    background: var(--bb-secondary);
+    color: #001654;
+    font-family: 'Spline Sans', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .ext-link-btn:hover {
+    background: #3BF0F5;
+    transform: translateY(-2px);
+  }
+
+  /* ---------- Finale ---------- */
+  .finale {
+    position: relative;
+    background: radial-gradient(1000px 620px at 50% 25%, #002CA7 0%, #0b1f44 52%, #001654 100%);
+    color: var(--bb-white);
+    padding: 108px 24px 132px;
+    text-align: center;
+    overflow: hidden;
+  }
+  #finale-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .finale-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .finale h2 {
+    font-family: 'Spline Sans', sans-serif;
+    font-size: clamp(2.1rem, 5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.08;
+    margin: 14px 0 20px;
+  }
+  .finale p {
+    font-size: 1.12rem;
+    color: rgba(255,255,255,0.88);
+    margin: 0 auto 30px;
+    max-width: 660px;
+  }
+  .beacon-toast {
+    margin: 24px auto 0;
+    max-width: 620px;
+    padding: 18px 22px;
+    border-radius: 8px;
+    background: rgba(6, 229, 236, 0.12);
+    border: 1px solid var(--bb-secondary);
+    font-family: 'Spline Sans', sans-serif;
+    font-size: 1.02rem;
+    color: var(--bb-white);
+    display: none;
+  }
+  .beacon-toast.visible {
+    display: block;
+    animation: fadeUp 0.45s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hubs-strip {
+    margin-top: 52px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .hubs-logo {
+    height: 36px;
+    width: auto;
+  }
+  .hubs-cities {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: rgba(255,255,255,0.72);
+    text-transform: uppercase;
+  }
+
+  /* ---------- Floating Museum Audio-Guide Dock ---------- */
+  .audio-dock {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 120;
+    width: min(94vw, 760px);
+    background: #001654;
+    color: var(--bb-white);
+    border: 1px solid rgba(6, 229, 236, 0.45);
+    border-radius: 10px;
+    box-shadow: 0 18px 46px rgba(0, 12, 48, 0.42);
+    padding: 10px 14px;
+  }
+  .dock-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .dock-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .dock-btn {
+    background: rgba(255,255,255,0.08);
+    color: var(--bb-white);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s ease;
+  }
+  .dock-btn:hover { border-color: var(--bb-secondary); }
+  .dock-btn.on {
+    background: var(--bb-secondary);
+    color: #001654;
+    border-color: var(--bb-secondary);
+    font-weight: 600;
+  }
+  .dock-room {
+    font-family: 'Spline Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bb-white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 210px;
+  }
+  .dock-music-phase {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--bb-secondary);
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: rgba(6, 229, 236, 0.12);
+    letter-spacing: 0.1em;
+  }
+  .dock-caption {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.86);
+    line-height: 1.45;
+    display: none;
+  }
+  .dock-caption.visible { display: block; }
+
+  /* ---------- Responsive Mobile (390px) ---------- */
+  @media (max-width: 860px) {
+    .leap-stage, .card-grid-3, .card-grid-2, .artifact-feature {
+      grid-template-columns: 1fr;
+    }
+    .stat-row {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .nav-dots { display: none; }
+    .nav-divider { display: none; }
+    .nav-exhibit-title { font-size: 10px; }
+  }
+  @media (max-width: 520px) {
+    .gallery { padding: 68px 16px; }
+    .foyer { padding: 92px 16px 56px; }
+    .museum-nav-inner { padding: 10px 16px; }
+    .plinth { padding: 20px; }
+    .constellation-grid { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .dock-room { max-width: 130px; }
+    .dock-btn { padding: 6px 9px; font-size: 10px; }
+    .foyer-logo { height: 34px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky Museum Top Nav -->
+<header class="museum-nav" aria-label="Museum Navigation">
+  <div class="museum-nav-inner">
+    <a class="nav-brand" href="#foyer">
+      <img src="assets/logos/WHITE-BB-LOGO.svg" alt="Bold Business">
+      <span class="nav-divider"></span>
+      <span class="nav-exhibit-title" id="nav-room-label">FOYER // 2026 EXHIBITION</span>
+    </a>
+    <nav class="nav-dots" aria-label="Exhibit Rooms">
+      <button class="nav-dot active" data-target="foyer" title="Foyer">00</button>
+      <button class="nav-dot" data-target="exhibit-01" title="01: The Daily AI Leap">01</button>
+      <button class="nav-dot" data-target="exhibit-02" title="02: TechForce &amp; JR">02</button>
+      <button class="nav-dot" data-target="exhibit-03" title="03: Bold Connect">03</button>
+      <button class="nav-dot" data-target="exhibit-04" title="04: Agentic OS">04</button>
+      <button class="nav-dot" data-target="exhibit-05" title="05: Passion Struck">05</button>
+      <button class="nav-dot" data-target="exhibit-06" title="06: Craft &amp; Culture">06</button>
+      <button class="nav-dot" data-target="exhibit-07" title="07: 2027 Horizon">07</button>
+      <button class="nav-dot" data-target="finale" title="Finale">27</button>
+    </nav>
+  </div>
+  <div class="scroll-rail"><div class="scroll-rail-fill" id="scroll-fill"></div></div>
+</header>
+
+<!-- ==================== OPENING FOYER ==================== -->
+<section class="foyer" id="foyer" data-room="00-foyer" data-label="FOYER // 2026 EXHIBITION">
+  <canvas id="foyer-canvas" aria-hidden="true"></canvas>
+  <div class="foyer-grid-overlay" aria-hidden="true"></div>
+  <div class="foyer-inner">
+    <div class="foyer-logo-row">
+      <img class="foyer-logo" src="assets/logos/WHITE-BB-LOGO.svg" alt="Bold Business">
+      <span class="accession-pill"><span class="pulse-dot"></span>DEC 31, 2026 // ARCHIVE EDITION</span>
+    </div>
+    <p class="foyer-kicker">Bold Business // Annual Interactive Exhibition</p>
+    <h1>The Museum of <span>Bold Momentum</span></h1>
+    <p class="foyer-lead">
+      In 2026, we set a bold goal: becoming an AI agentic-native business. Step inside seven interactive exhibits celebrating our collective growth, mentality, and breakthroughs — and the future we are building together for 2027.
+    </p>
+    <div class="foyer-actions">
+      <button class="btn-primary" id="start-tour-btn" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Start the Audio Tour
+      </button>
+      <button class="btn-secondary" id="explore-silent-btn" type="button">
+        Explore Silently
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </button>
+      <span class="sound-note">Audio stays off until you tap Start the Audio Tour.</span>
+    </div>
+
+    <div class="floor-map" aria-label="Exhibition Floor Map">
+      <a class="floor-tile" href="#exhibit-01"><span class="floor-num">EXHIBIT 01</span><span class="floor-name">The Daily AI Leap</span></a>
+      <a class="floor-tile" href="#exhibit-02"><span class="floor-num">EXHIBIT 02</span><span class="floor-name">TechForce &amp; JR</span></a>
+      <a class="floor-tile" href="#exhibit-03"><span class="floor-num">EXHIBIT 03</span><span class="floor-name">Bold Connect Voice</span></a>
+      <a class="floor-tile" href="#exhibit-04"><span class="floor-num">EXHIBIT 04</span><span class="floor-name">Our Agentic OS</span></a>
+      <a class="floor-tile" href="#exhibit-05"><span class="floor-num">EXHIBIT 05</span><span class="floor-name">Passion Struck Win</span></a>
+      <a class="floor-tile" href="#exhibit-06"><span class="floor-num">EXHIBIT 06</span><span class="floor-name">Craft &amp; Culture</span></a>
+      <a class="floor-tile" href="#exhibit-07"><span class="floor-num">EXHIBIT 07</span><span class="floor-name">2027 Horizon</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EXHIBIT 01: THE DAILY AI LEAP ==================== -->
+<section class="gallery gallery--light" id="exhibit-01" data-room="01-ai-leap" data-label="EXHIBIT 01 // THE DAILY AI LEAP">
+  <div class="gallery-inner">
+    <div class="exhibit-header">
+      <div>
+        <div class="exhibit-meta">
+          <span class="acc-tag">ACC-2026-01</span>
+          <span class="quarter-tag">COMPANY-WIDE CULTURE SHIFT // Q1 – Q4 2026</span>
+        </div>
+        <h2 class="exhibit-title">From 4–5 Curious Explorers to 28–30 Daily Builders</h2>
+        <p class="exhibit-sub">
+          The biggest breakthrough of 2026 was not a single piece of software — it was our team's mentality. Together, we turned AI from an occasional curiosity into a daily operating advantage.
+        </p>
+      </div>
+      <button class="listen-btn" data-narrate="01-ai-leap" type="button">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Listen to Curator</span>
+      </button>
+    </div>
+
+    <div class="leap-stage">
+      <div class="plinth plinth--navy">
+        <div class="leap-toggle" role="tablist" aria-label="Compare 2026 AI Adoption">
+          <button type="button" id="leap-btn-early">Early 2026</button>
+          <button type="button" id="leap-btn-now" class="active">Dec 2026</button>
+        </div>
+        <div class="big-counter-row">
+          <div class="big-counter" id="ai-counter">28–30</div>
+          <div class="big-counter-label" id="ai-counter-label">Daily AI Practitioners</div>
+        </div>
+        <p class="leap-caption" id="ai-counter-caption">
+          Nearly 30 team members now drive AI daily in real company operations — lifting speed, clarity, and output quality across the business.
+        </p>
+        <div class="constellation-grid" id="team-constellation" aria-label="30-node team AI adoption visualization"></div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-swatch" style="background:#003BDF;"></span>Early explorers (4–5)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#06E5EC;"></span>Daily practitioners by Dec (28–30)</span>
+        </div>
+      </div>
+
+      <div class="plinth" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+        <div>
+          <span class="curator-kicker">CURATOR'S BENCHMARK</span>
+          <h3 style="font-family:'Spline Sans',sans-serif;font-size:1.35rem;margin:8px 0 12px;color:#001654;">How the Leap Happened</h3>
+          <p style="margin:0 0 14px;color:#3A3A3A;">
+            At the start, only 4 or 5 people were experimenting with AI without a clear playbook for driving it. By our December 30 year-end huddle, 28–30 teammates were actively using AI in daily operations.
+          </p>
+          <p style="margin:0;color:#3A3A3A;">
+            What unlocked the leap was not top-down mandates — it was teammates sharing workflows, asking honest questions, and proving that AI handles repetitive friction so people can focus on higher-value work.
+          </p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid #D9E2FA;">
+          <img src="assets/logos/BLUE-BB-LOGO.svg" alt="Bold Business" style="height:26px;width:auto;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#002CA7;">4–5 TO 28–30 DAILY USERS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid-3">
+      <button class="curator-card" type="button">
+        <div class="curator-card-top"><span class="curator-kicker">ARTIFACT NOTE 01</span><span class="curator-plus">+</span></div>
+        <h3>From Prompting to Driving</h3>
+        <p class="curator-teaser">Moving beyond one-off chat questions into repeatable daily workflows.</p>
+        <div class="curator-detail">Teammates moved from tentative experiments to structured agents, reusable skills, and daily workflows that lift productivity and work quality.</div>
+      </button>
+      <button class="curator-card" type="button">
+        <div class="curator-card-top"><span class="curator-kicker">ARTIFACT NOTE 02</span><span class="curator-plus">+</span></div>
+        <h3>Quality Over Hype</h3>
+        <p class="curator-teaser">Real operational standards, verification, and human judgment in the loop.</p>
+        <div class="curator-detail">Every workflow we shipped in 2026 kept people in charge of approvals, opt-out hygiene, and quality audits — making AI output trustworthy enough for live client delivery.</div>
+      </button>
+      <button class="curator-card" type="button">
+        <div class="curator-card-top"><span class="curator-kicker">ARTIFACT NOTE 03</span><span class="curator-plus">+</span></div>
+        <h3>Shared Momentum</h3>
+        <p class="curator-teaser">When one teammate discovers a better way, the whole company levels up.</p>
+        <div class="curator-detail">From recruiting to voice ops to client lead engines, learnings crossed team lines fast — setting the cultural foundation for our 2027 agentic-first roadmap.</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EXHIBIT 02: TECHFORCE & JR ==================== -->
+<section class="gallery gallery--dark" id="exhibit-02" data-room="02-techforce" data-label="EXHIBIT 02 // TECHFORCE & JR">
+  <div class="gallery-inner">
+    <div class="exhibit-header">
+      <div>
+        <div class="exhibit-meta">
+          <span class="acc-tag">ACC-2026-02</span>
+          <span class="quarter-tag">RECRUITING PLATFORM // MERCURY Z VIRTUAL BENCH</span>
+        </div>
+        <h2 class="exhibit-title">TechForce &amp; JR, the AI Recruiter</h2>
+        <p class="exhibit-sub">
+          Streamlining resource management, mass outreach, and recruiter focus with an AI-native ATS built from real operational feedback.
+        </p>
+      </div>
+      <button class="listen-btn" data-narrate="02-techforce" type="button">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Listen to Curator</span>
+      </button>
+    </div>
+
+    <div class="spec-tabs" role="tablist">
+      <button class="spec-tab active" data-spec="jr" type="button">Specimen A: Today Brief &amp; Ask JR</button>
+      <button class="spec-tab" data-spec="outreach" type="button">Specimen B: Mass Outreach &amp; In-App Form</button>
+    </div>
+
+    <div class="spec-panel active" id="spec-jr">
+      <div class="jr-console">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#06E5EC;letter-spacing:0.12em;">INTERACTIVE SPECIMEN // ASK JR COMMAND BAR</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(255,255,255,0.65);">TAP A SAMPLE PROMPT</span>
+        </div>
+        <div class="jr-chips">
+          <button class="jr-chip active" data-jr="fill" type="button">"Fill an open fiber job by state and skill"</button>
+          <button class="jr-chip" data-jr="tags" type="button">"Show structured equipment brand tags"</button>
+          <button class="jr-chip" data-jr="catchup" type="button">"Catch me up on replies and opt-outs"</button>
+        </div>
+        <div class="jr-output" id="jr-output">
+          <strong>JR Daily Brief:</strong> Surfaces ranked priorities, unfilled headcount gaps, and suggested calendar holds on the new <em>Today</em> recruiting home screen — turning raw signals into a clear daily plan.
+        </div>
+      </div>
+    </div>
+
+    <div class="spec-panel" id="spec-outreach">
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-val">9</div><div class="stat-lbl">Mass-Text Batches</div></div>
+        <div class="stat-box"><div class="stat-val">805</div><div class="stat-lbl">Technicians Reached</div></div>
+        <div class="stat-box"><div class="stat-val">53</div><div class="stat-lbl">In-App Form Responses</div></div>
+        <div class="stat-box"><div class="stat-val">734</div><div class="stat-lbl">Clean Follow-Up List</div></div>
+      </div>
+      <p style="margin:16px 0 0;font-size:0.94rem;color:rgba(255,255,255,0.82);">
+        Every TechForce form submission through December 29 was automatically separated from the follow-up calling list, and every opt-out and "stop" reply was cleanly excluded before handoff.
+      </p>
+    </div>
+
+    <div class="card-grid-2" style="margin-top:22px;">
+      <button class="curator-card" type="button">
+        <div class="curator-card-top"><span class="curator-kicker">PRODUCTION RELEASE</span><span class="curator-plus">+</span></div>
+        <h3>Structured Equipment &amp; Skills Tagging</h3>
+        <p class="curator-teaser">Replaced messy free-text fields with clean, searchable dropdowns for splicers and testers.</p>
+        <div class="curator-detail">Shipped to production in December following direct recruiter feedback — giving teams clean brand dropdowns (Fujikura, Sumitomo, EXFO, VIAVI, Fluke, and more) plus editable admin controls.</div>
+      </button>
+      <button class="curator-card" type="button">
+        <div class="curator-card-top"><span class="curator-kicker">STAKEHOLDER IMPACT</span><span class="curator-plus">+</span></div>
+        <h3>Built With Recruiters, Not Around Them</h3>
+        <p class="curator-teaser">Faster migration, cleaner bench visibility, and direct praise from leadership.</p>
+        <div class="curator-detail">Recruiting and engineering teams noted that TechForce streamlined resource management and migration tasks, with enthusiastic stakeholder feedback in December keeping every sprint anchored to real recruiting workflows.</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EXHIBIT 03: BOLD CONNECT ==================== -->
+<section class="gallery gallery--light" id="exhibit-03" data-room="03-bold-connect" data-label="EXHIBIT 03 // BOLD CONNECT">
+  <div class="gallery-inner">
+    <div class="exhibit-header">
+      <div>
+        <div class="exhibit-meta">
+          <span class="acc-tag">ACC-2026-03</span>
+          <span class="quarter-tag">AI VOICE OPERATIONS // APR – DEC 2026</span>
+        </div>
+        <h2 class="exhibit-title">Bold Connect: Always-On AI Voice Agents</h2>
+        <p class="exhibit-sub">
+          Taking AI voice from April transition workshops into live production — answering calls, logging IT service desk tickets, and reporting in real time.
+        </p>
+      </div>
+      <button class="listen-btn" data-narrate="03-bold-connect" type="button">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Listen to Curator</span>
+      </button>
+    </div>
+
+    <div class="flow-wrap">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#06E5EC;letter-spacing:0.12em;margin-bottom:14px;">LIVE PRODUCTION SIGNAL ARCHITECTURE</div>
+      <div class="flow-steps">
+        <div class="flow-node">
+          <div class="flow-step-num">STAGE 01</div>
+          <h4>Inbound Voice</h4>
+          <p>Live business lines routed cleanly into Retell AI voice agents.</p>
+        </div>
+        <div class="flow-node">
+          <div class="flow-step-num">STAGE 02</div>
+          <h4>Cloud Run Engine</h4>
+          <p>Production backend hosted on Google Cloud Run handles call logic and webhooks.</p>
+        </div>
+        <div class="flow-node">
+          <div class="flow-step-num">STAGE 03</div>
+          <h4>Auto Jira Ticketing</h4>
+          <p>IT Support voice agent creates structured tickets directly in the service desk portal.</p>
+        </div>
+        <div class="flow-node">
+          <div class="flow-step-num">STAGE 04</div>
+          <h4>Live Dashboards</h4>
+          <p>Internal ops and client reporting dashboards deployed on Vercel for clear visibility.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid-2">
+      <button class="curator-card" type="button">
+        <div class="curator-card-top"><span class="curator-kicker">MILESTONE</span><span class="curator-plus">+</span></div>
+        <h3>From Spring Blueprint to Production Reality</h3>
+        <p class="curator-teaser">Cross-team planning in April became a live multi-dashboard voice platform.</p>
+        <div class="curator-detail">What started as an April AI transition analysis across leadership, IT, and engineering evolved into a full production stack with real-time reporting and automated IT support intake.</div>
+      </button>
+      <button class="curator-card" type="button">
+        <div class="curator-card-top"><span class="curator-kicker">TEAM GRIT</span><span class="curator-plus">+</span></div>
+        <h3>Resilience When It Counted Most</h3>
+        <p class="curator-teaser">Operations and engineering teamed up seamlessly to protect caller experience.</p>
+        <div class="curator-detail">When a vendor service blackout tested Bold Connect in December, teams across operations, support, IT, and engineering rallied fast — diagnosing the root cause, restoring service, and completing callbacks for affected callers.</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EXHIBIT 04: AGENTIC OS & ENTERPRISE TRIAL ==================== -->
+<section class="gallery gallery--dark" id="exhibit-04" data-room="04-agentic-os" data-label="EXHIBIT 04 // OUR AGENTIC OS">
+  <div class="gallery-inner">
+    <div class="exhibit-header">
+      <div>
+        <div class="exhibit-meta">
+          <span class="acc-tag">ACC-2026-04</span>
+          <span class="quarter-tag">INFRASTRUCTURE &amp; ENABLEMENT // OCT – DEC 2026</span>
+        </div>
+        <h2 class="exhibit-title">Grok Bot &amp; Our Agentic Operating System</h2>
+        <p class="exhibit-sub">
+          Building the shared rails, playbooks, security vaults, and enterprise tooling that let our whole team work with agents safely at scale.
+        </p>
+      </div>
+      <button class="listen-btn" data-narrate="04-agentic-os" type="button">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Listen to Curator</span>
+      </button>
+    </div>
+
+    <div class="card-grid-3">
+      <button class="curator-card open" type="button">
+        <div class="curator-card-top"><span class="curator-kicker">CLOUD AGENT MIGRATION</span><span class="curator-plus">+</span></div>
+        <h3>24/7 Cloud Executive Agent on Grok Bot</h3>
+        <p class="curator-teaser">Less maintenance overhead, always-on cloud execution, and native computer access.</p>
+        <div class="curator-detail">Starting in October, leadership championed moving executive agent workflows onto cloud-native Grok Bot — running 24/7 with encrypted vaults protecting sensitive credentials.</div>
+      </button>
+      <button class="curator-card open" type="button">
+        <div class="curator-card-top"><span class="curator-kicker">SHARED KNOWLEDGE</span><span class="curator-plus">+</span></div>
+        <h3>Agent Ops Repo &amp; Team Wiki</h3>
+        <p class="curator-teaser">A private Bold Business home for reusable skills, standards, and rollbacks.</p>
+        <div class="curator-detail">Launched December 14, our internal <code>agent-ops</code> repository and wiki turn hard-won lessons into documented, version-controlled skills any Bold team member can adopt.</div>
+      </button>
+      <button class="curator-card open" type="button">
+        <div class="curator-card-top"><span class="curator-kicker">TEAM ACCELERATION</span><span class="curator-plus">+</span></div>
+        <h3>Enterprise Cursor &amp; Agent Trial</h3>
+        <p class="curator-teaser">A full month of hands-on enterprise building across November and December.</p>
+        <div class="curator-detail">Running from November 4 through December 5, the team-wide Enterprise trial gave builders room to push real production features, test agentic workflows, and discover where AI delivers the biggest lift.</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EXHIBIT 05: PASSION STRUCK ==================== -->
+<section class="gallery gallery--light" id="exhibit-05" data-room="05-passion-struck" data-label="EXHIBIT 05 // PASSION STRUCK WIN">
+  <div class="gallery-inner">
+    <div class="exhibit-header">
+      <div>
+        <div class="exhibit-meta">
+          <span class="acc-tag">ACC-2026-05</span>
+          <span class="quarter-tag">CLIENT BREAKTHROUGH // NOV – DEC 2026</span>
+        </div>
+        <h2 class="exhibit-title">Passion Struck Speakers: Autonomous Client Win</h2>
+        <p class="exhibit-sub">
+          From Speaker Match Desk handover in November to an autonomous weekly AI lead engine trusted to publish straight into the client's CRM.
+        </p>
+      </div>
+      <button class="listen-btn" data-narrate="05-passion-struck" type="button">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Listen to Curator</span>
+      </button>
+    </div>
+
+    <div class="plinth" style="margin-bottom:22px;">
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-val">195</div><div class="stat-lbl">Batch 1 Live (W51)</div></div>
+        <div class="stat-box"><div class="stat-val">151</div><div class="stat-lbl">Batch 2 Live (W53)</div></div>
+        <div class="stat-box"><div class="stat-val">346</div><div class="stat-lbl">Dec Net-New in CRM</div></div>
+        <div class="stat-box"><div class="stat-val">300</div><div class="stat-lbl">Verified for Jan 1</div></div>
+      </div>
+
+      <div class="ps-bar-track" aria-label="Passion Struck verified lead pipeline breakdown">
+        <div class="ps-seg-1" title="Batch 1: 195 leads live"></div>
+        <div class="ps-seg-2" title="Batch 2: 151 leads live"></div>
+        <div class="ps-seg-3" title="Jan 1 Batch: 300 leads ready"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#3A3A3A;">
+        <span>ZERO DUPLICATES // EVERY RECORD REVERSIBLE</span>
+        <span>646 TOTAL VERIFIED LEADS PIPELINED</span>
+      </div>
+    </div>
+
+    <div class="card-grid-2">
+      <button class="curator-card" type="button">
+        <div class="curator-card-top"><span class="curator-kicker">TRUST EARNED</span><span class="curator-plus">+</span></div>
+        <h3>Direct Autonomous Friday Uploads Approved</h3>
+        <p class="curator-teaser">Quality was high enough to eliminate manual pre-upload review.</p>
+        <div class="curator-detail">During the December 29 walkthrough, the client approved direct automated Friday morning uploads into Nutshell starting January 1 — freeing their team to focus straight on outreach.</div>
+      </button>
+      <button class="curator-card" type="button">
+        <div class="curator-card-top"><span class="curator-kicker">SELF-IMPROVING AGENTS</span><span class="curator-plus">+</span></div>
+        <h3>Sunday Self-Improvement &amp; Phase 2</h3>
+        <p class="curator-teaser">Agents review their own edge cases every Sunday and prepare for automated outreach.</p>
+        <div class="curator-detail">Backed by GitHub version control and weekly Sunday error-analysis cycles, the system gets sharper every week — with Phase 2 automated outreach and voice qualification kicking off in January.</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EXHIBIT 06: CRAFT & CULTURE ==================== -->
+<section class="gallery gallery--dark" id="exhibit-06" data-room="06-craft-culture" data-label="EXHIBIT 06 // CRAFT & CULTURE">
+  <div class="gallery-inner">
+    <div class="exhibit-header">
+      <div>
+        <div class="exhibit-meta">
+          <span class="acc-tag">ACC-2026-06</span>
+          <span class="quarter-tag">HUMAN SPIRIT // DECEMBER 2026</span>
+        </div>
+        <h2 class="exhibit-title">The Holiday Card That Became a Team Skill</h2>
+        <p class="exhibit-sub">
+          Technology means the most when it sparks joy and lifts someone else up.
+        </p>
+      </div>
+      <button class="listen-btn" data-narrate="06-craft-culture" type="button">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Listen to Curator</span>
+      </button>
+    </div>
+
+    <div class="artifact-feature">
+      <div class="artifact-frame">
+        <span class="curator-kicker">CURATED ARTIFACT // LIVE EXHIBIT LINK</span>
+        <h3 style="font-family:'Spline Sans',sans-serif;font-size:1.5rem;margin:10px 0 12px;">Interactive 2026 Bold Business Christmas Card</h3>
+        <p style="margin:0 0 12px;color:rgba(255,255,255,0.86);">
+          Created in December as a one-of-a-kind interactive HTML holiday greeting with sound for the Bold Business family — built to work smoothly across chat and email.
+        </p>
+        <p style="margin:0;color:rgba(255,255,255,0.82);">
+          When a teammate praised it and wished she had the technical skills to build something like it, we turned the entire interactive design into a reusable Grok Bot skill with a simple, non-technical guide so anyone on the team can create and share their own interactive cards.
+        </p>
+        <a class="ext-link-btn" href="https://mnjbold.github.io/bold-business-christmas-2026/" target="_blank" rel="noopener noreferrer">
+          Open the 2026 Holiday Card
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <div class="plinth">
+        <span class="curator-kicker">WHY THIS EXHIBIT MATTERS</span>
+        <h3 style="font-family:'Spline Sans',sans-serif;font-size:1.25rem;margin:10px 0 12px;">Democratizing Craft</h3>
+        <p style="margin:0 0 14px;font-size:0.95rem;color:rgba(255,255,255,0.84);">
+          Becoming an AI agentic-native business isn't just about engineers moving faster. It is about turning creative craft into reusable skills so every teammate — regardless of technical background — feels empowered to build.
+        </p>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#06E5EC;padding-top:14px;border-top:1px solid rgba(255,255,255,0.14);">
+          ONE SPARK &rarr; REUSABLE SKILL &rarr; WHOLE TEAM EMPOWERED
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EXHIBIT 07: 2027 HORIZON ==================== -->
+<section class="gallery gallery--light" id="exhibit-07" data-room="07-horizon-2027" data-label="EXHIBIT 07 // 2027 HORIZON">
+  <div class="gallery-inner">
+    <div class="exhibit-header">
+      <div>
+        <div class="exhibit-meta">
+          <span class="acc-tag">ACC-2026-07</span>
+          <span class="quarter-tag">LOOKING AHEAD // 2027 ROADMAP</span>
+        </div>
+        <h2 class="exhibit-title">The 2027 Horizon: Every Department Agentic-First</h2>
+        <p class="exhibit-sub">
+          We are not starting 2027 from scratch — we are launching from a year of proven wins, approved pilots, and a clear vision for a calmer, faster, smarter workspace.
+        </p>
+      </div>
+      <button class="listen-btn" data-narrate="07-horizon-2027" type="button">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Listen to Curator</span>
+      </button>
+    </div>
+
+    <div class="card-grid-3">
+      <button class="curator-card open" type="button">
+        <div class="curator-card-top"><span class="curator-kicker">APPROVED DEC 29</span><span class="curator-plus">+</span></div>
+        <h3>Maven ABM Pilot</h3>
+        <p class="curator-teaser">Focused Account-Based Management AI running on Google Cloud.</p>
+        <div class="curator-detail">Approved by leadership on December 29 to go deep on 3 to 5 flagship accounts — mapping buying groups, spotting real signals, orchestrating plays, and showing how agentic sales runs every day.</div>
+      </button>
+      <button class="curator-card open" type="button">
+        <div class="curator-card-top"><span class="curator-kicker">COMPANY-WIDE SCALE</span><span class="curator-plus">+</span></div>
+        <h3>IT, HR &amp; Finance Agentic-First</h3>
+        <p class="curator-teaser">Automating recurring busywork one high-value department workflow at a time.</p>
+        <div class="curator-detail">Outlined in our December 30 year-end huddle: mapping accessible tools and automating minimum-viable recurring tasks first so every key department gets real operational lift in 2027.</div>
+      </button>
+      <button class="curator-card open" type="button">
+        <div class="curator-card-top"><span class="curator-kicker">TRUST &amp; CLARITY</span><span class="curator-plus">+</span></div>
+        <h3>Second Brain &amp; Next-Gen CRM</h3>
+        <p class="curator-teaser">Automated activity capture paired with strict privacy and security protocols.</p>
+        <div class="curator-detail">Building a shared company knowledge base and CRM that captures calls, emails, and RFPs automatically — while explicitly protecting private user messages through strict access controls.</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FINALE ==================== -->
+<section class="finale" id="finale" data-room="08-finale" data-label="FINALE // HERE'S TO 2027">
+  <canvas id="finale-canvas" aria-hidden="true"></canvas>
+  <div class="finale-inner">
+    <span class="accession-pill"><span class="pulse-dot"></span>EXHIBITION FINALE // THANK YOU, TEAM</span>
+    <h2>A Better Workspace.<br>Better Lives. A Bolder 2027.</h2>
+    <p>
+      Every exhibit in this museum exists because of you — the builders, recruiters, operators, leaders, and teammates who stayed curious, supported each other through every sprint, and proved what an AI agentic-native Bold Business can do.
+    </p>
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:14px;">
+      <button class="btn-primary" id="beacon-btn" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Light the 2027 Beacon
+      </button>
+      <button class="btn-secondary" data-narrate="08-finale" type="button">
+        Listen to Closing Toast
+      </button>
+    </div>
+    <div class="beacon-toast" id="beacon-toast" role="status" aria-live="polite">
+      2027 Beacon Lit — Thank you for making 2026 unforgettable. Let's carry this curiosity, warmth, and momentum into the new year together!
+    </div>
+
+    <div class="hubs-strip">
+      <img class="hubs-logo" src="assets/logos/WHITE-BB-LOGO.svg" alt="Bold Business">
+      <div class="hubs-cities">NEW YORK &middot; TAMPA &middot; MANILA &middot; BOGOTA &middot; NEW DELHI &middot; ATLANTA &middot; DALLAS &middot; RALEIGH</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(255,255,255,0.52);">
+        BOLD BUSINESS // 2026 ANNUAL EXHIBITION &mdash; GLOBAL WORKFORCE SOLUTIONS FOR THE AI ERA
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FLOATING AUDIO-GUIDE DOCK ==================== -->
+<aside class="audio-dock" aria-label="Museum Audio Guide Controls">
+  <div class="dock-row">
+    <div class="dock-left">
+      <button class="dock-btn" id="dock-narrate-btn" type="button">Guide: Off</button>
+      <button class="dock-btn" id="dock-music-btn" type="button">Music: Off</button>
+      <button class="dock-btn" id="dock-autotour-btn" type="button">Auto-Tour</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+      <span class="dock-room" id="dock-room-name">Opening Foyer</span>
+      <span class="dock-music-phase" id="dock-music-phase">SILENT</span>
+    </div>
+  </div>
+  <div class="dock-caption" id="dock-caption"></div>
+</aside>
+
+<script>
+(function () {
+  /* =======================================================================
+     1. CURATOR NARRATION SCRIPTS (Browser SpeechSynthesis + Live Captions)
+     ======================================================================= */
+  const ROOM_ORDER = [
+    "00-foyer", "01-ai-leap", "02-techforce", "03-bold-connect",
+    "04-agentic-os", "05-passion-struck", "06-craft-culture", "07-horizon-2027", "08-finale"
+  ];
+  const ROOM_NAMES = {
+    "00-foyer": "Opening Foyer",
+    "01-ai-leap": "01: The Daily AI Leap",
+    "02-techforce": "02: TechForce & JR",
+    "03-bold-connect": "03: Bold Connect Voice",
+    "04-agentic-os": "04: Our Agentic OS",
+    "05-passion-struck": "05: Passion Struck Win",
+    "06-craft-culture": "06: Craft & Culture",
+    "07-horizon-2027": "07: 2027 Horizon",
+    "08-finale": "Finale: Here's to 2027"
+  };
+  const SCRIPTS = {
+      "00-foyer": "Welcome to the Museum of Bold Momentum — Bold Business, twenty twenty-six. This year wasn't just about adopting new tools. It was about changing how we think, how we build, and how we show up for each other and our clients. Tap any exhibit to explore our journey toward becoming an AI agentic-native business, or let the audio guide walk you room by room.",
+      "01-ai-leap": "Exhibit One: The Daily AI Leap. Earlier in our journey, only four or five people on our team were experimenting with AI without a clear playbook for driving it. By December, twenty-eight to thirty teammates were using AI every single day in real company operations. That shift happened because our team stayed curious, shared what worked, and turned AI from a novelty into a daily operational advantage.",
+      "02-techforce": "Exhibit Two: TechForce and J.R., our AI recruiter. Built for Mercury Z's Virtual Bench, TechForce grew into an intelligent recruiting platform that streamlines resource management and migration tasks for recruiters. With the new Today brief and Ask J.R., recruiters can request what they need in plain English. Structured equipment and skills tagging went live in production, nine mass-outreach batches reached eight hundred and five technicians, and our in-app TechForce form collected fifty-three direct responses while keeping every opt-out cleanly excluded.",
+      "03-bold-connect": "Exhibit Three: Bold Connect. In twenty twenty-six, our AI voice agents moved from April transition planning into live production on Retell AI, backed by Google Cloud Run and live reporting dashboards on Vercel. Our IT Support voice agent routes service desk tickets directly into Jira, and when a December service outage tested our operations, teams across support, operations, and engineering rallied together to restore service and complete callbacks for affected callers.",
+      "04-agentic-os": "Exhibit Four: Our Agentic Operating System. This was the year agents became part of our everyday infrastructure. Our executive agent moved to twenty-four-seven cloud operations on Grok Bot with encrypted vaults protecting sensitive credentials. We launched an internal Agent Ops repository and team wiki so skills could be documented and shared, and our November-to-December Enterprise Cursor and agent trial gave builders hands-on room to test and ship real production workflows.",
+      "05-passion-struck": "Exhibit Five: Passion Struck Speakers — proof that our agentic approach delivers real client wins. After handing over the Speaker Match Desk and signing the service order in November, our autonomous lead agent delivered three hundred and forty-six net-new verified leads directly into Nutshell in December — one hundred ninety-five in Batch One and one hundred fifty-one in Batch Two, with zero duplicates. Impressed by the quality, the client approved autonomous weekly Friday uploads starting January first, with three hundred fresh leads already verified and ready.",
+      "06-craft-culture": "Exhibit Six: Craft and Culture. One of our favorite moments of the year was our interactive twenty twenty-six holiday card. When a teammate admired it and wished for the skills to build something like it, our team turned the entire interactive design into a reusable Grok Bot skill with a plain-English guide. That is the spirit of Bold Business: when one person learns something creative, everyone gets the tool.",
+      "07-horizon-2027": "Exhibit Seven: The Twenty Twenty-Seven Horizon. We are closing twenty twenty-six with real momentum already approved. Leadership greenlit the Maven Account-Based Management pilot on Google Cloud, focusing deeply on three to five flagship accounts. Across twenty twenty-seven, we are expanding agentic-first operations to I.T., H.R., and Finance, building a privacy-first company knowledge base, and reimagining our C.R.M. so agents handle unstructured capture while people stay focused on high-value relationships.",
+      "08-finale": "Thank you, Bold Business. Every breakthrough in this museum — from four or five early explorers to nearly thirty daily builders — exists because of your curiosity, grit, and generosity. Here is to twenty twenty-seven: a sharper workspace, lighter busywork, bigger wins for our clients, and better lives for every single person on this team. Let's make it bold."
+  };
+
+  /* =======================================================================
+     2. DYNAMIC WEB AUDIO SOUNDTRACK (118 BPM, Real Bass, Build-ups & Drops)
+     ======================================================================= */
+  const MusicEngine = (() => {
+    let ctx = null;
+    let masterGain = null;
+    let duckGain = null;
+    let playing = false;
+    let timer = null;
+    let step = 0;
+    const BPM = 118;
+    const STEP_MS = (60 / BPM / 4) * 1000; // 16th-note grid
+
+    // D minor / F major uplifting progression: Dm9 -> BbMaj7 -> F -> C
+    const BASS_ROOTS = [73.42, 58.27, 87.31, 65.41]; // D2, Bb1, F2, C2
+    const CHORDS = [
+      [293.66, 349.23, 440.00, 523.25], // Dm7
+      [233.08, 293.66, 349.23, 440.00], // BbMaj7
+      [261.63, 349.23, 440.00, 523.25], // F
+      [261.63, 329.63, 392.00, 493.88]  // Cmaj7
+    ];
+    const ARP_NOTES = [
+      [587.33, 698.46, 880.00, 1046.50],
+      [466.16, 587.33, 698.46, 880.00],
+      [523.25, 698.46, 880.00, 1046.50],
+      [523.25, 659.25, 783.99, 987.77]
+    ];
+
+    function ensureCtx() {
+      if (!ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        ctx = new AudioCtx();
+        masterGain = ctx.createGain();
+        masterGain.gain.value = 0.34;
+        duckGain = ctx.createGain();
+        duckGain.gain.value = 1.0;
+        duckGain.connect(masterGain);
+        masterGain.connect(ctx.destination);
+      }
+      if (ctx.state === "suspended") ctx.resume();
+    }
+
+    function playKick(t, gainAmt) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(145, t);
+      osc.frequency.exponentialRampToValueAtTime(42, t + 0.09);
+      osc.frequency.exponentialRampToValueAtTime(30, t + 0.24);
+      g.gain.setValueAtTime(gainAmt, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+      osc.connect(g); g.connect(duckGain);
+      osc.start(t); osc.stop(t + 0.3);
+    }
+
+    function playBass(t, freq, dur, cutoff, amt) {
+      // Sub + detuned saw for rich, punchy bass
+      const sub = ctx.createOscillator();
+      const saw = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const g = ctx.createGain();
+      sub.type = "sine"; sub.frequency.setValueAtTime(freq, t);
+      saw.type = "sawtooth"; saw.frequency.setValueAtTime(freq * 2, t);
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(cutoff, t);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(140, cutoff * 0.35), t + dur);
+      filter.Q.value = 3.2;
+
+      // Sidechain-feel attack bloom
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(amt, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+      sub.connect(filter); saw.connect(filter);
+      filter.connect(g); g.connect(duckGain);
+      sub.start(t); saw.start(t);
+      sub.stop(t + dur + 0.02); saw.stop(t + dur + 0.02);
+    }
+
+    function playHat(t, open, amt) {
+      const len = open ? 0.14 : 0.045;
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * len), ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const hp = ctx.createBiquadFilter();
+      hp.type = "highpass"; hp.frequency.value = open ? 6500 : 8200;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(amt, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + len);
+      src.connect(hp); hp.connect(g); g.connect(duckGain);
+      src.start(t);
+    }
+
+    function playSnare(t, amt) {
+      const len = 0.16;
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * len), ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass"; bp.frequency.value = 1800;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(amt, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + len);
+      src.connect(bp); bp.connect(g); g.connect(duckGain);
+      src.start(t);
+    }
+
+    function playChord(t, freqs, dur, cutoff, amt) {
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(cutoff, t);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(400, cutoff * 0.45), t + dur);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(amt, t + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      filter.connect(g); g.connect(duckGain);
+      freqs.forEach((f) => {
+        const osc = ctx.createOscillator();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(f, t);
+        osc.connect(filter);
+        osc.start(t); osc.stop(t + dur + 0.03);
+      });
+    }
+
+    function playPluck(t, freq, amt) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(amt, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      osc.connect(g); g.connect(duckGain);
+      osc.start(t); osc.stop(t + 0.24);
+    }
+
+    function tick() {
+      if (!playing) return;
+      const t = ctx.currentTime + 0.02;
+      const bar = Math.floor(step / 16) % 16; // 16-bar dynamic cycle
+      const s = step % 16;
+      const chordIdx = bar % 4;
+      const root = BASS_ROOTS[chordIdx];
+
+      // Dynamic sections with real ups & downs:
+      // Bars 0-3: PULSE (deep bass + sparse hats)
+      // Bars 4-7: GROOVE (full kick + rolling bass + plucked arp)
+      // Bars 8-9: BUILD (snare roll riser + rising filter)
+      // Bars 10-13: DROP (punchy 4-on-the-floor kick, heavy bass, brassy chords, bright arp)
+      // Bars 14-15: BREATHE (warm ambient pad breather before lifting again)
+      let phase = "PULSE";
+      if (bar >= 4 && bar <= 7) phase = "GROOVE";
+      else if (bar >= 8 && bar <= 9) phase = "BUILD";
+      else if (bar >= 10 && bar <= 13) phase = "DROP";
+      else if (bar >= 14) phase = "BREATHE";
+
+      const phaseEl = document.getElementById("dock-music-phase");
+      if (phaseEl && phaseEl.textContent !== phase) phaseEl.textContent = phase;
+
+      if (phase === "PULSE") {
+        if (s === 0 || s === 8) playKick(t, 0.45);
+        if (s === 0 || s === 6 || s === 10) playBass(t, root, 0.34, 480, 0.32);
+        if (s % 4 === 2) playHat(t, false, 0.06);
+        if (s === 0) playChord(t, CHORDS[chordIdx], 1.3, 950, 0.07);
+      } else if (phase === "GROOVE") {
+        if (s % 4 === 0) playKick(t, 0.62);
+        if (s === 4 || s === 12) playSnare(t, 0.16);
+        if (s % 2 === 1) playHat(t, s === 15, 0.09);
+        if (s === 0 || s === 3 || s === 6 || s === 10 || s === 14) {
+          const oct = s === 14 ? 2 : 1;
+          playBass(t, root * oct, 0.22, 850, 0.38);
+        }
+        if (s % 2 === 0) {
+          const arp = ARP_NOTES[chordIdx][(s / 2) % 4];
+          playPluck(t, arp, 0.08);
+        }
+      } else if (phase === "BUILD") {
+        const progress = ((bar - 8) * 16 + s) / 32;
+        if (bar === 8 && s % 4 === 0) playSnare(t, 0.14 + progress * 0.12);
+        if (bar === 9 && s % 2 === 0) playSnare(t, 0.18 + progress * 0.16);
+        if (s % 4 === 0) playBass(t, root * 2, 0.18, 600 + progress * 1600, 0.32);
+        if (s === 0 || s === 8) playChord(t, CHORDS[chordIdx], 0.6, 1200 + progress * 1800, 0.1);
+      } else if (phase === "DROP") {
+        if (s % 4 === 0) playKick(t, 0.78);
+        if (s === 4 || s === 12) playSnare(t, 0.22);
+        if (s % 2 === 0) playHat(t, s === 2 || s === 10, 0.11);
+        if (s === 0 || s === 2 || s === 6 || s === 8 || s === 11 || s === 14) {
+          const jump = (s === 11 || s === 14) ? 1.5 : 1;
+          playBass(t, root * jump, 0.24, 1450, 0.44);
+        }
+        if (s === 0 || s === 6 || s === 12) playChord(t, CHORDS[chordIdx], 0.45, 2200, 0.12);
+        const lead = ARP_NOTES[chordIdx][s % 4];
+        if (s % 2 === 0) playPluck(t, lead, 0.11);
+      } else {
+        // BREATHE
+        if (s === 0) {
+          playChord(t, CHORDS[chordIdx], 1.8, 720, 0.09);
+          playBass(t, root, 0.9, 320, 0.24);
+        }
+        if (s === 8) playPluck(t, ARP_NOTES[chordIdx][2], 0.06);
+      }
+
+      step++;
+    }
+
+    function playChime(celebration) {
+      ensureCtx();
+      const t = ctx.currentTime + 0.01;
+      const notes = celebration ? [293.66, 440, 587.33, 698.46, 880, 1174.66] : [587.33, 880];
+      notes.forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(f, t + i * 0.065);
+        g.gain.setValueAtTime(0.001, t + i * 0.065);
+        g.gain.linearRampToValueAtTime(celebration ? 0.16 : 0.08, t + i * 0.065 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.065 + (celebration ? 0.9 : 0.35));
+        osc.connect(g); g.connect(masterGain);
+        osc.start(t + i * 0.065);
+        osc.stop(t + i * 0.065 + 1.0);
+      });
+    }
+
+    return {
+      start() {
+        ensureCtx();
+        if (playing) return;
+        playing = true;
+        step = 0;
+        tick();
+        timer = setInterval(tick, STEP_MS);
+        document.getElementById("dock-music-btn").classList.add("on");
+        document.getElementById("dock-music-btn").textContent = "Music: On";
+      },
+      stop() {
+        playing = false;
+        if (timer) { clearInterval(timer); timer = null; }
+        document.getElementById("dock-music-btn").classList.remove("on");
+        document.getElementById("dock-music-btn").textContent = "Music: Off";
+        document.getElementById("dock-music-phase").textContent = "SILENT";
+      },
+      toggle() { playing ? this.stop() : this.start(); },
+      isPlaying() { return playing; },
+      duck(on) {
+        if (!ctx || !duckGain) return;
+        duckGain.gain.cancelScheduledValues(ctx.currentTime);
+        duckGain.gain.setTargetAtTime(on ? 0.34 : 1.0, ctx.currentTime, 0.18);
+      },
+      chime(celebration) { playChime(!!celebration); }
+    };
+  })();
+
+  /* =======================================================================
+     3. CURATOR SPEECH ENGINE (SpeechSynthesis + Auto-Tour + Ducking)
+     ======================================================================= */
+  let currentRoom = "00-foyer";
+  let speakingRoom = null;
+  let autoTour = false;
+  let preferredVoice = null;
+
+  function pickVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    preferredVoice =
+      voices.find(v => /en-US/i.test(v.lang) && /(Natural|Andrew|Aria|Ava|Guy|Samantha|Google US English)/i.test(v.name)) ||
+      voices.find(v => /en-US/i.test(v.lang)) ||
+      voices.find(v => /^en/i.test(v.lang)) ||
+      null;
+    return preferredVoice;
+  }
+  if ("speechSynthesis" in window) {
+    pickVoice();
+    window.speechSynthesis.onvoiceschanged = pickVoice;
+  }
+
+  function updateSpeakButtons() {
+    document.querySelectorAll("[data-narrate]").forEach(btn => {
+      const isThis = btn.getAttribute("data-narrate") === speakingRoom;
+      btn.classList.toggle("speaking", isThis);
+      const label = btn.querySelector("span:last-child");
+      if (label && btn.classList.contains("listen-btn")) {
+        label.textContent = isThis ? "Pause Curator" : "Listen to Curator";
+      }
+    });
+    const dockBtn = document.getElementById("dock-narrate-btn");
+    dockBtn.classList.toggle("on", !!speakingRoom);
+    dockBtn.textContent = speakingRoom ? "Guide: Playing" : "Guide: Off";
+  }
+
+  const HAS_PRERENDERED_MP3 = false;
+  let activeAudio = null;
+
+  function onNarrationComplete(roomId) {
+    if (speakingRoom !== roomId) return;
+    speakingRoom = null;
+    activeAudio = null;
+    MusicEngine.duck(false);
+    updateSpeakButtons();
+    if (autoTour) {
+      const idx = ROOM_ORDER.indexOf(roomId);
+      if (idx >= 0 && idx < ROOM_ORDER.length - 1) {
+        const nextId = ROOM_ORDER[idx + 1];
+        const nextSec = document.querySelector('section[data-room="' + nextId + '"]');
+        if (nextSec) {
+          nextSec.scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => speakRoom(nextId), 900);
+        }
+      } else {
+        autoTour = false;
+        document.getElementById("dock-autotour-btn").classList.remove("on");
+      }
+    }
+  }
+
+  function stopNarration() {
+    if (activeAudio) {
+      try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (_) {}
+      activeAudio = null;
+    }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    speakingRoom = null;
+    MusicEngine.duck(false);
+    document.getElementById("dock-caption").classList.remove("visible");
+    updateSpeakButtons();
+  }
+
+  function speakWithFallback(roomId, text) {
+    if (!("speechSynthesis" in window)) return;
+    const utt = new SpeechSynthesisUtterance(text);
+    const v = pickVoice();
+    if (v) utt.voice = v;
+    utt.rate = 1.02;
+    utt.pitch = 1.0;
+    utt.onend = () => onNarrationComplete(roomId);
+    utt.onerror = () => {
+      if (speakingRoom !== roomId) return;
+      speakingRoom = null;
+      MusicEngine.duck(false);
+      updateSpeakButtons();
+    };
+    window.speechSynthesis.speak(utt);
+  }
+
+  function speakRoom(roomId) {
+    const text = SCRIPTS[roomId];
+    if (!text) return;
+    if (speakingRoom === roomId) {
+      stopNarration();
+      return;
+    }
+    if (activeAudio) {
+      try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (_) {}
+      activeAudio = null;
+    }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+    speakingRoom = roomId;
+    currentRoom = roomId;
+    document.getElementById("dock-room-name").textContent = ROOM_NAMES[roomId] || roomId;
+    const cap = document.getElementById("dock-caption");
+    cap.textContent = text;
+    cap.classList.add("visible");
+    updateSpeakButtons();
+    MusicEngine.duck(true);
+
+    if (!HAS_PRERENDERED_MP3) {
+      speakWithFallback(roomId, text);
+      return;
+    }
+    const mp3 = new Audio("assets/audio/" + roomId + ".mp3");
+    activeAudio = mp3;
+    let fellBack = false;
+    const fallback = () => {
+      if (fellBack || speakingRoom !== roomId) return;
+      fellBack = true;
+      activeAudio = null;
+      speakWithFallback(roomId, text);
+    };
+    mp3.onended = () => onNarrationComplete(roomId);
+    mp3.onerror = fallback;
+    mp3.play().catch(fallback);
+  }
+
+  /* =======================================================================
+     4. INTERACTIVE CONTROLS & EXHIBITS
+     ======================================================================= */
+  document.getElementById("start-tour-btn").addEventListener("click", () => {
+    MusicEngine.start();
+    MusicEngine.chime(false);
+    autoTour = true;
+    document.getElementById("dock-autotour-btn").classList.add("on");
+    speakRoom("00-foyer");
+  });
+
+  document.getElementById("explore-silent-btn").addEventListener("click", () => {
+    document.getElementById("exhibit-01").scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.getElementById("dock-music-btn").addEventListener("click", () => MusicEngine.toggle());
+  document.getElementById("dock-narrate-btn").addEventListener("click", () => {
+    if (speakingRoom) stopNarration();
+    else speakRoom(currentRoom);
+  });
+  document.getElementById("dock-autotour-btn").addEventListener("click", (e) => {
+    autoTour = !autoTour;
+    e.currentTarget.classList.toggle("on", autoTour);
+    if (autoTour && !speakingRoom) speakRoom(currentRoom);
+  });
+
+  document.querySelectorAll("[data-narrate]").forEach(btn => {
+    btn.addEventListener("click", () => speakRoom(btn.getAttribute("data-narrate")));
+  });
+
+  // Nav dots jump
+  document.querySelectorAll(".nav-dot").forEach(dot => {
+    dot.addEventListener("click", () => {
+      const target = document.getElementById(dot.getAttribute("data-target"));
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  // Tap-to-reveal Curator Cards
+  document.querySelectorAll(".curator-card").forEach(card => {
+    card.addEventListener("click", () => {
+      card.classList.toggle("open");
+      if (MusicEngine.isPlaying()) MusicEngine.chime(false);
+    });
+  });
+
+  // Exhibit 01: 30-Node Team Constellation & Animated Counter
+  const grid = document.getElementById("team-constellation");
+  const nodes = [];
+  for (let i = 0; i < 30; i++) {
+    const el = document.createElement("div");
+    el.className = "node-cell" + (i < 5 ? " early" : "");
+    grid.appendChild(el);
+    nodes.push(el);
+  }
+  let leapAnimated = false;
+  function setLeapState(mode) {
+    const earlyBtn = document.getElementById("leap-btn-early");
+    const nowBtn = document.getElementById("leap-btn-now");
+    const counter = document.getElementById("ai-counter");
+    const caption = document.getElementById("ai-counter-caption");
+    earlyBtn.classList.toggle("active", mode === "early");
+    nowBtn.classList.toggle("active", mode === "now");
+
+    if (mode === "early") {
+      counter.textContent = "4–5";
+      caption.textContent = "At the start of our journey, only 4 or 5 teammates were experimenting with AI without a shared playbook for driving it.";
+      nodes.forEach((n, i) => {
+        n.classList.toggle("early", i < 5);
+        n.classList.remove("lit");
+      });
+    } else {
+      caption.textContent = "Nearly 30 team members (28–30) now drive AI daily in real company operations — lifting speed, clarity, and output quality across the business.";
+      let count = 4;
+      const iv = setInterval(() => {
+        count++;
+        if (count >= 29) {
+          clearInterval(iv);
+          counter.textContent = "28–30";
+        } else {
+          counter.textContent = String(count);
+        }
+        nodes.forEach((n, i) => {
+          if (i < count) n.classList.add(i < 5 ? "early" : "lit");
+        });
+      }, 36);
+    }
+  }
+  document.getElementById("leap-btn-early").addEventListener("click", () => setLeapState("early"));
+  document.getElementById("leap-btn-now").addEventListener("click", () => setLeapState("now"));
+
+  // Exhibit 02: Specimen Tabs & Ask JR Chips
+  document.querySelectorAll(".spec-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".spec-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".spec-panel").forEach(p => p.classList.remove("active"));
+      tab.classList.add("active");
+      document.getElementById("spec-" + tab.getAttribute("data-spec")).classList.add("active");
+    });
+  });
+
+  const JR_RESPONSES = {
+    fill: "<strong>JR Daily Brief:</strong> Surfaces ranked priorities, unfilled headcount gaps, and suggested calendar holds on the new <em>Today</em> recruiting home screen — turning raw signals into a clear daily plan.",
+    tags: "<strong>Equipment &amp; Skills Catalog:</strong> Splicers (Fujikura, Sumitomo, INNO, AFL) and Testers (EXFO, VIAVI, Fluke, AFL, Anritsu, Yokogawa) now use clean dropdowns plus editable admin choices in production.",
+    catchup: "<strong>Inbox &amp; Opt-Out Hygiene:</strong> Flags every text reply, call activity, and opt-out review in one place so recruiters never call someone who asked to stop."
+  };
+  document.querySelectorAll(".jr-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll(".jr-chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      document.getElementById("jr-output").innerHTML = JR_RESPONSES[chip.getAttribute("data-jr")] || "";
+    });
+  });
+
+  /* =======================================================================
+     5. SCROLL OBSERVER & PROGRESS RAIL
+     ======================================================================= */
+  const sections = Array.from(document.querySelectorAll("section[data-room]"));
+  const navLabel = document.getElementById("nav-room-label");
+  const dockRoom = document.getElementById("dock-room-name");
+  const navDots = Array.from(document.querySelectorAll(".nav-dot"));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const inner = entry.target.querySelector(".gallery-inner");
+        if (inner) inner.classList.add("in-view");
+        const room = entry.target.getAttribute("data-room");
+        const label = entry.target.getAttribute("data-label");
+        currentRoom = room;
+        if (navLabel && label) navLabel.textContent = label;
+        if (dockRoom && !speakingRoom) dockRoom.textContent = ROOM_NAMES[room] || room;
+        navDots.forEach(d => d.classList.toggle("active", d.getAttribute("data-target") === entry.target.id));
+        if (room === "01-ai-leap" && !leapAnimated) {
+          leapAnimated = true;
+          setLeapState("now");
+        }
+      }
+    });
+  }, { threshold: 0.05 });
+
+  sections.forEach(s => io.observe(s));
+
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+    document.getElementById("scroll-fill").style.width = Math.min(100, Math.max(0, pct)) + "%";
+  }, { passive: true });
+
+  /* =======================================================================
+     6. FOYER & FINALE ARCHITECTURAL CONSTELLATION CANVASES
+     ======================================================================= */
+  function initFoyerCanvas() {
+    const c = document.getElementById("foyer-canvas");
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    let w, h, pts;
+    function resize() {
+      w = c.width = c.offsetWidth;
+      h = c.height = c.offsetHeight;
+      pts = Array.from({ length: 30 }, (_, i) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: i < 5 ? 3.5 : 2.3,
+        cyan: i >= 5
+      }));
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        for (let j = i + 1; j < pts.length; j++) {
+          const q = pts[j];
+          const d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 150) {
+            ctx.strokeStyle = `rgba(6,229,236,${(1 - d / 150) * 0.18})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = p.cyan ? "#06E5EC" : "#6B8EFF";
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  }
+  initFoyerCanvas();
+
+  // Finale Beacon Burst
+  const finaleCanvas = document.getElementById("finale-canvas");
+  const fctx = finaleCanvas ? finaleCanvas.getContext("2d") : null;
+  let sparks = [];
+  function resizeFinale() {
+    if (!finaleCanvas) return;
+    finaleCanvas.width = finaleCanvas.offsetWidth;
+    finaleCanvas.height = finaleCanvas.offsetHeight;
+  }
+  resizeFinale();
+  window.addEventListener("resize", resizeFinale);
+
+  function loopFinale() {
+    if (fctx && sparks.length) {
+      fctx.clearRect(0, 0, finaleCanvas.width, finaleCanvas.height);
+      sparks = sparks.filter(s => s.alpha > 0.02);
+      sparks.forEach(s => {
+        s.x += s.vx; s.y += s.vy; s.vy += 0.03; s.alpha *= 0.97;
+        fctx.fillStyle = s.color.replace("ALPHA", s.alpha.toFixed(2));
+        fctx.fillRect(s.x, s.y, s.size, s.size);
+      });
+    }
+    requestAnimationFrame(loopFinale);
+  }
+  loopFinale();
+
+  document.getElementById("beacon-btn").addEventListener("click", () => {
+    MusicEngine.chime(true);
+    document.getElementById("beacon-toast").classList.add("visible");
+    if (!finaleCanvas) return;
+    const cx = finaleCanvas.width / 2;
+    const cy = finaleCanvas.height * 0.42;
+    const colors = ["rgba(6,229,236,ALPHA)", "rgba(255,255,255,ALPHA)", "rgba(0,59,223,ALPHA)"];
+    for (let i = 0; i < 90; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 1.6 + Math.random() * 5.2;
+      sparks.push({
+        x: cx, y: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 1.5,
+        size: 3 + Math.random() * 4,
+        alpha: 1,
+        color: colors[i % colors.length]
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

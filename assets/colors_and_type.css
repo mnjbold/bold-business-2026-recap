@@ -1,0 +1,191 @@
+/* =============================================================
+   Bold Business — Colors & Typography
+   Canonical tokens. Import this first.
+   ============================================================= */
+
+/* Fonts: Spline Sans (headings), IBM Plex Sans (body)
+   Substitutions: we pull from Google Fonts — both are native there. */
+@import url('https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ---------- Primary: Royal Blue ---------- */
+  --bb-primary:          #003BDF;   /* Royal Blue - main brand */
+  --bb-primary-light:    #E6EBFC;
+  --bb-primary-light-hv: #D9E2FA;
+  --bb-primary-light-ac: #B0C2F5;   /* emphasis */
+  --bb-primary-dark:     #002CA7;
+  --bb-primary-dark-hv:  #002386;
+  --bb-primary-dark-ac:  #001B64;
+
+  /* ---------- Secondary: Cyan / Aqua ---------- */
+  --bb-secondary:        #06E5EC;   /* Cyan - accent highlight */
+  --bb-secondary-light:     #E6FCFD;
+  --bb-secondary-light-hv:  #DAFBFC;
+  --bb-secondary-light-ac:  #B2F7F9;
+  --bb-secondary-hover:     #05CED4;
+  --bb-secondary-active:    #05B7BD;
+  --bb-secondary-dark:      #05ACB1;
+
+  /* ---------- Tertiary/Accent: Purple ---------- */
+  --bb-accent:          #4446DB;
+  --bb-accent-light:    #ECEDFB;
+  --bb-accent-light-hv: #E3E3FA;
+  --bb-accent-light-ac: #C5C6F4;
+  --bb-accent-dark:     #3335A4;
+  --bb-accent-dark-hv:  #292A83;
+  --bb-accent-dark-ac:  #1F1F63;
+
+  /* ---------- Backgrounds: Midnight Blue ---------- */
+  --bb-navy:            #001654;   /* Deep midnight — hero bg */
+
+  /* ---------- Neutrals ---------- */
+  --bb-white:           #FFFFFF;
+  --bb-gray-100:        #F5F5F5;
+  --bb-gray-200:        #E6E6E6;  /* text tertiary light */
+  --bb-gray-300:        #D9D9D9;  /* text tertiary light :hover */
+  --bb-gray-500:        #939393;  /* gray from guide */
+  --bb-gray-700:        #3A3A3A;
+  --bb-black:           #000000;
+
+  /* ---------- Semantic tokens ---------- */
+  --bb-bg:              var(--bb-white);
+  --bb-bg-muted:        var(--bb-gray-100);
+  --bb-bg-inverse:      var(--bb-navy);
+  --bb-surface:         var(--bb-white);
+  --bb-surface-tinted:  var(--bb-primary-light);
+
+  --bb-fg-1:            var(--bb-black);       /* primary text */
+  --bb-fg-2:            #3A3A3A;               /* secondary text */
+  --bb-fg-3:            var(--bb-gray-500);    /* muted text */
+  --bb-fg-on-dark:      var(--bb-white);
+  --bb-fg-on-dark-2:    #B9C2E0;
+
+  --bb-link:            var(--bb-primary);
+  --bb-link-hover:      var(--bb-primary-dark);
+
+  --bb-border:          var(--bb-gray-200);
+  --bb-border-strong:   var(--bb-gray-300);
+  --bb-border-inverse:  rgba(255,255,255,0.14);
+
+  --bb-focus-ring:      0 0 0 3px rgba(0, 59, 223, 0.32);
+
+  /* ---------- Gradients (from guide) ---------- */
+  --bb-grad-hero:        linear-gradient(135deg, #001654 0%, #003BDF 60%, #06E5EC 100%); /* @kind color */
+  --bb-grad-aqua:        linear-gradient(135deg, #003BDF 0%, #06E5EC 100%); /* @kind color */
+  --bb-grad-deep:        linear-gradient(180deg, #001654 0%, #003BDF 100%); /* @kind color */
+  --bb-grad-accent:      linear-gradient(135deg, #4446DB 0%, #06E5EC 100%); /* @kind color */
+
+  /* ---------- Typography ---------- */
+  --bb-font-display:    'Spline Sans', system-ui, -apple-system, Segoe UI, sans-serif;
+  --bb-font-body:       'IBM Plex Sans', system-ui, -apple-system, Segoe UI, sans-serif;
+  --bb-font-mono:       'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  /* Type scale (px). Use on a 16px root. */
+  --bb-text-xs:   12px;
+  --bb-text-sm:   14px;
+  --bb-text-base: 16px;
+  --bb-text-md:   18px;
+  --bb-text-lg:   20px;
+  --bb-text-xl:   24px;
+  --bb-text-2xl:  32px;
+  --bb-text-3xl:  40px;
+  --bb-text-4xl:  56px;
+  --bb-text-5xl:  72px;
+  --bb-text-6xl:  96px;
+
+  --bb-leading-tight:   1.08;
+  --bb-leading-snug:    1.2;
+  --bb-leading-normal:  1.5;
+  --bb-leading-relaxed: 1.65;
+
+  --bb-tracking-tight:  -0.02em;
+  --bb-tracking-snug:   -0.01em;
+  --bb-tracking-normal: 0;
+  --bb-tracking-wide:   0.04em;
+  --bb-tracking-caps:   0.12em;
+
+  /* ---------- Spacing ---------- */
+  --bb-space-1:  4px;
+  --bb-space-2:  8px;
+  --bb-space-3:  12px;
+  --bb-space-4:  16px;
+  --bb-space-5:  24px;
+  --bb-space-6:  32px;
+  --bb-space-7:  48px;
+  --bb-space-8:  64px;
+  --bb-space-9:  96px;
+  --bb-space-10: 128px;
+
+  /* ---------- Radii ---------- */
+  --bb-radius-xs:  4px;
+  --bb-radius-sm:  8px;
+  --bb-radius-md:  12px;
+  --bb-radius-lg:  20px;
+  --bb-radius-xl:  28px;
+  --bb-radius-pill: 999px;
+
+  /* ---------- Shadow system ---------- */
+  --bb-shadow-xs: 0 1px 2px rgba(0, 22, 84, 0.06);
+  --bb-shadow-sm: 0 2px 6px rgba(0, 22, 84, 0.08);
+  --bb-shadow-md: 0 8px 24px rgba(0, 22, 84, 0.10);
+  --bb-shadow-lg: 0 18px 48px rgba(0, 22, 84, 0.14);
+  --bb-shadow-blue: 0 16px 40px rgba(0, 59, 223, 0.28);
+
+  /* ---------- Motion ---------- */
+  --bb-ease: cubic-bezier(.2, .7, .2, 1); /* @kind other */
+  --bb-ease-out: cubic-bezier(.16, 1, .3, 1); /* @kind other */
+  --bb-dur-1: 120ms; /* @kind other */
+  --bb-dur-2: 200ms; /* @kind other */
+  --bb-dur-3: 320ms; /* @kind other */
+}
+
+/* =============================================================
+   Semantic element defaults
+   ============================================================= */
+html { font-size: 16px; }
+body {
+  font-family: var(--bb-font-body);
+  color: var(--bb-fg-1);
+  background: var(--bb-bg);
+  font-size: var(--bb-text-base);
+  line-height: var(--bb-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--bb-font-display);
+  color: var(--bb-fg-1);
+  font-weight: 600;
+  letter-spacing: var(--bb-tracking-tight);
+  line-height: var(--bb-leading-tight);
+  margin: 0;
+}
+h1 { font-size: var(--bb-text-5xl); font-weight: 700; }
+h2 { font-size: var(--bb-text-4xl); font-weight: 700; }
+h3 { font-size: var(--bb-text-3xl); }
+h4 { font-size: var(--bb-text-2xl); }
+h5 { font-size: var(--bb-text-xl); }
+h6 { font-size: var(--bb-text-lg); text-transform: uppercase; letter-spacing: var(--bb-tracking-caps); font-weight: 600; }
+
+p  { margin: 0; line-height: var(--bb-leading-relaxed); }
+a  { color: var(--bb-link); text-decoration: none; transition: color var(--bb-dur-1) var(--bb-ease); }
+a:hover { color: var(--bb-link-hover); }
+
+code, kbd, samp {
+  font-family: var(--bb-font-mono);
+  font-size: 0.92em;
+  background: var(--bb-gray-100);
+  padding: 2px 6px;
+  border-radius: var(--bb-radius-xs);
+}
+
+/* Utility eyebrow label — used throughout marketing layouts */
+.bb-eyebrow {
+  font-family: var(--bb-font-body);
+  font-weight: 600;
+  font-size: var(--bb-text-sm);
+  letter-spacing: var(--bb-tracking-caps);
+  text-transform: uppercase;
+  color: var(--bb-primary);
+}
