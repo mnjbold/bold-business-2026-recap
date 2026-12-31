@@ -306,10 +306,8 @@
         '<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-bottom:14px;">' +
           '<div class="adopt-grid" id="adoptDots"></div>' +
           '<div class="bar-chart">' +
-            '<div class="bar-col"><div class="bar-val">5</div><div class="bar-fill" style="height:18%"></div><div class="bar-q">Q1</div></div>' +
-            '<div class="bar-col"><div class="bar-val">11</div><div class="bar-fill" style="height:38%"></div><div class="bar-q">Q2</div></div>' +
-            '<div class="bar-col"><div class="bar-val">19</div><div class="bar-fill" style="height:64%"></div><div class="bar-q">Q3</div></div>' +
-            '<div class="bar-col"><div class="bar-val">28–30</div><div class="bar-fill" style="height:96%"></div><div class="bar-q">Q4</div></div>' +
+            '<div class="bar-col"><div class="bar-val">4–5</div><div class="bar-fill" style="height:16%"></div><div class="bar-q">Early 2026</div></div>' +
+            '<div class="bar-col"><div class="bar-val">28–30</div><div class="bar-fill" style="height:96%"></div><div class="bar-q">Dec 2026</div></div>' +
           '</div>' +
         '</div>' +
         '<div class="quote-grid">' +
