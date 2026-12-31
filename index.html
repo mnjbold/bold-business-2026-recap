@@ -1884,7 +1884,7 @@
     document.querySelectorAll("[data-narrate]").forEach(btn => {
       const isThis = btn.getAttribute("data-narrate") === speakingRoom;
       btn.classList.toggle("speaking", isThis);
-      const label = btn.querySelector("span:last-child");
+      const label = btn.querySelector(":scope > span:last-child");
       if (label && btn.classList.contains("listen-btn")) {
         label.textContent = isThis ? "Pause Curator" : "Listen to Curator";
       }
