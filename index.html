@@ -3,591 +3,100 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Level 30 // Bold Business 2026 Interactive Recap</title>
-  <meta name="description" content="Level 30 — A music-synced interactive motion-graphics celebration and Museum of Bold Momentum for Bold Business 2026." />
+  <title>Bold OS — 2026 Edition // Bold Business Year in Review</title>
+  <meta name="description" content="Explore Bold OS — 2026 Edition: an interactive desktop showcasing the real AI systems, numbers, and milestones Bold Business built in 2026." />
+  <link rel="icon" href="assets/logos/BLUE-BB-LOGO.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Spline+Sans:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" href="assets/logos/BLUE-BB-LOGO.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/bold-os.css" />
 </head>
 <body>
-  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <!-- Finale Music Element (ONLY played when Wishes.exe is opened) -->
+  <audio id="finaleAudio" preload="metadata"></audio>
 
-  <!-- Achievement Toast -->
-  <div class="achievement-toast" id="achToast" role="status" aria-live="polite">
-    <div class="ach-icon">★</div>
-    <div>
-      <div class="ach-label">Achievement Unlocked</div>
-      <div class="ach-title" id="achTitle">Co-Op Mode Engaged</div>
+  <!-- 1. BOOT SCREEN (3.2s, skippable) -->
+  <div class="boot-screen" id="bootScreen" role="status" aria-live="polite">
+    <img class="boot-logo" src="assets/logos/WHITE-BB-LOGO.svg" alt="Bold Business" />
+    <h1 class="boot-title">Bold OS — 2026 Edition</h1>
+    <div class="boot-status" id="bootStatus">Starting Bold OS...</div>
+    <div class="boot-bar-wrap"><div class="boot-bar-fill" id="bootBar"></div></div>
+    <button type="button" class="boot-skip" id="bootSkipBtn">Skip Boot →</button>
+  </div>
+
+  <!-- 2. LOGIN SCREEN -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <img class="login-logo" src="assets/logos/WHITE-BB-LOGO.svg" alt="Bold Business" />
+      <div class="login-avatar">BB</div>
+      <h2 class="login-title">Welcome, Bold team — 2026 Edition</h2>
+      <p class="login-sub">Explore the real systems we built, the numbers we achieved, and our shared vision for 2027.</p>
+      <button type="button" class="login-btn" id="loginBtn">Click to Log In →</button>
+      <div class="login-meta">DEC 31, 2026 · 8 APPS · NO PASSWORD REQUIRED</div>
     </div>
   </div>
 
-  <!-- Hidden Audio Elements -->
-  <audio id="level30Audio" src="assets/audio/level-30.mp3" preload="auto" crossorigin="anonymous"></audio>
-  <audio id="curatorAudio" preload="none"></audio>
-
-  <!-- ============================================================
-       PART 1: LEVEL 30 THEATER (MUSIC-SYNCED INTERACTIVE VIDEO)
-       ============================================================ -->
-  <section id="level30-theater" aria-label="Level 30 Music-Synced Motion Graphics Theater">
-    <canvas id="theaterCanvas"></canvas>
-
-    <!-- Top Theater HUD -->
-    <header class="theater-topbar">
-      <div class="brand-lockup">
-        <img src="assets/logos/WHITE-BB-LOGO.svg" alt="Bold Business" />
-        <span class="brand-pill">2026 Recap // Level 30</span>
-      </div>
-      <div class="theater-top-actions">
-        <span class="hud-chip"><span class="dot"></span><span id="theaterWishCount">0 / 30 Wishes</span></span>
-        <button class="hud-chip" id="randomWishBtn" type="button">★ Wish a Team</button>
-        <a class="hud-chip" href="#foyer" style="text-decoration:none;">Museum ↓</a>
-      </div>
-    </header>
-
-    <!-- Pre-Start Hero Overlay -->
-    <div class="start-overlay" id="startOverlay">
-      <div class="start-kicker">Bold Business // Annual Interactive Experience</div>
-      <h1 class="start-title">THIRTY STRONG<br />LEVEL 30</h1>
-      <p class="start-sub">
-        A beat-synced motion-graphics story of how we grew from 4–5 curious AI explorers to nearly 30 daily builders. Tap any glowing light while the track plays to send a wish to that crew.
-      </p>
-      <div class="press-start-wrap">
-        <span class="press-start-ring"></span>
-        <span class="press-start-ring two"></span>
-        <button class="btn-press-start" id="pressStartBtn" type="button">
-          <span>▶</span> Press Start // Level 30
-        </button>
-      </div>
-      <div class="start-secondary-row">
-        <button class="btn-ghost" id="skipToMuseumBtn" type="button">Skip to Museum ↓</button>
-      </div>
-      <div class="start-tip">156 BPM · Interactive 30-Light Constellation · Sound On Recommended</div>
+  <!-- 3. EXPLORABLE DESKTOP -->
+  <main class="desktop" id="desktop" aria-label="Bold OS 2026 Desktop">
+    <div class="wallpaper-brand" aria-hidden="true">
+      <img src="assets/logos/WHITE-BB-LOGO.svg" alt="" />
+      <div class="wallpaper-edition">Bold OS · 2026 Edition</div>
     </div>
 
-    <!-- Floating Non-Blocking Team Wish Card -->
-    <aside class="wish-float" id="wishFloat" aria-live="polite">
-      <div class="wish-float-head">
-        <span class="wish-badge" id="wishBadge">LIGHT 01 // 1 OF 30</span>
-        <button class="wish-close" id="wishClose" type="button" aria-label="Close wish card">×</button>
-      </div>
-      <h3 class="wish-group" id="wishGroup">The Day-One AI Explorers</h3>
-      <p class="wish-body" id="wishBody"></p>
-      <div class="wish-foot">
-        <span class="wish-metric" id="wishMetric"></span>
-        <button class="wish-next-btn" id="wishNext" type="button">Next Light →</button>
-      </div>
-    </aside>
+    <div class="icon-grid" id="iconGrid" aria-label="Desktop applications"></div>
+    <div class="window-layer" id="windowLayer"></div>
+  </main>
 
-    <!-- Outro Museum Doors CTA -->
-    <div class="door-cta" id="doorCta">
-      <a class="btn-press-start" href="#foyer" style="text-decoration:none;">
-        Enter the Museum of Bold Momentum ↓
-      </a>
+  <!-- 4. START MENU -->
+  <div class="start-menu" id="startMenu" role="menu" aria-label="Applications menu"></div>
+
+  <!-- 5. TASKBAR -->
+  <footer class="taskbar">
+    <div class="tb-left">
+      <button type="button" class="tb-start" id="startBtn">
+        <span>⊞</span> Bold OS
+      </button>
+      <div id="tbWins" style="display:flex;gap:6px;align-items:center;"></div>
     </div>
+    <div class="tb-right">
+      <button type="button" class="tb-chip passport" id="passportChip" title="View your explorer passport">Passport: 0 / 8</button>
+      <button type="button" class="tb-chip" id="sfxChip" title="Toggle subtle click sound effects">Click FX: Off</button>
+      <span class="tb-clock">Dec 31, 2026</span>
+    </div>
+  </footer>
 
-    <!-- Kinetic Synced Lyrics -->
-    <div class="lyric-stage" id="lyricStage" aria-live="polite"></div>
-
-    <!-- Bottom Theater Scrubber & Chapter Pills -->
-    <div class="theater-controls">
-      <div class="chapter-pills" id="chapterPills" role="tablist" aria-label="Song chapters"></div>
-      <div class="scrubber-row">
-        <button class="ctrl-btn primary" id="playPauseBtn" type="button">Play</button>
-        <button class="ctrl-btn" id="replayBtn" type="button">Replay</button>
-        <div class="seek-wrap" id="seekWrap" role="slider" aria-label="Song timeline">
-          <div class="seek-track"><div class="seek-fill" id="seekFill"></div></div>
-        </div>
-        <span class="time-readout" id="timeReadout">0:00 / 2:34</span>
-        <button class="ctrl-btn" id="captionsBtn" type="button">Captions: On</button>
-        <button class="ctrl-btn" id="muteBtn" type="button">Sound: On</button>
+  <!-- 6. WISHES.EXE FULL-SCREEN FIREWORKS FINALE (ONLY PLACE MUSIC PLAYS) -->
+  <section class="wishes-overlay" id="wishesOverlay" aria-label="Wishes.exe 2027 Fireworks Finale">
+    <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+    <div class="wishes-top">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="assets/logos/WHITE-BB-LOGO.svg" alt="Bold Business" style="height:24px;width:auto;" />
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--bb-cyan);letter-spacing:0.12em;">WISHES.EXE // 2027 FINALE</span>
       </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="tb-chip" id="wishesMuteBtn">Music: On</button>
+        <button type="button" class="tb-chip passport" id="wishesAllBtn">★ Light All 30</button>
+        <button type="button" class="tb-chip" id="wishesCloseBtn" style="border-color:#EF4444;color:#FCA5A5;">× Back to Desktop</button>
+      </div>
+    </div>
+    <div class="wishes-scroll">
+      <div class="wish-hero-card">
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--bb-gold);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:8px;">THIRTY STRONG // HAPPY 2027</div>
+        <h2 style="font-family:var(--font-display);font-size:clamp(26px,4.5vw,44px);margin:0 0 10px;">Thank you, Bold team.<br />Here's to 2027.</h2>
+        <p style="margin:0 auto;max-width:580px;color:#C4D4F6;font-size:15px;">Tap any of the 30 lights below to launch fireworks and read a warm wish for that crew. Every breakthrough in 2026 happened because of you.</p>
+      </div>
+
+      <div class="wish-active-panel" id="wishActivePanel" aria-live="polite">
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--bb-cyan);margin-bottom:4px;" id="wishActiveMetric"></div>
+        <h3 style="font-family:var(--font-display);font-size:20px;margin:0 0 6px;color:#FFFFFF;" id="wishActiveTitle"></h3>
+        <p style="margin:0;color:#D6E2FF;font-size:14.5px;line-height:1.55;" id="wishActiveBody"></p>
+      </div>
+
+      <div class="lights-30-grid" id="lights30Grid"></div>
     </div>
   </section>
 
-  <!-- ============================================================
-       STICKY XP, LEVEL 30 PROGRESS & STUDIO CURATOR BAR
-       ============================================================ -->
-  <nav class="xp-hud" aria-label="Museum progress and audio tour">
-    <div class="xp-hud-inner">
-      <div class="xp-left">
-        <button class="lvl-badge" id="lvlBadge" type="button" title="Tap 5 times for a surprise">LVL 1 / 30</button>
-        <div class="xp-meter-wrap">
-          <div class="xp-meta">
-            <span id="xpText">10 XP</span>
-            <span id="exhibitsCount">0/7 Exhibits · 0/30 Wishes</span>
-          </div>
-          <div class="xp-bar"><div class="xp-bar-fill" id="xpBarFill"></div></div>
-        </div>
-      </div>
-      <div class="xp-right">
-        <button class="ctrl-btn primary" id="tourToggleBtn" type="button">Start Audio Tour</button>
-        <button class="ctrl-btn" id="tourNextBtn" type="button">Next Room →</button>
-        <button class="ctrl-btn" id="sfxToggleBtn" type="button">FX: On</button>
-        <a class="ctrl-btn" href="#level30-theater" style="text-decoration:none;">↑ Theater</a>
-      </div>
-    </div>
-    <div class="curator-caption" id="curatorCaption" aria-live="polite">
-      <span id="curatorCaptionText"></span>
-      <button class="wish-close" id="curatorCaptionClose" type="button" aria-label="Hide caption">×</button>
-    </div>
-  </nav>
-
-  <!-- ============================================================
-       PART 2: INTERACTIVE MUSEUM OF BOLD MOMENTUM
-       ============================================================ -->
-  <main class="museum-wrap">
-    <!-- FOYER -->
-    <section id="foyer" class="museum-section">
-      <div class="exhibit-head">
-        <div>
-          <div class="exhibit-kicker">Dec 31, 2026 // Interactive Exhibition</div>
-          <h2 class="exhibit-title">The Museum of Bold Momentum</h2>
-          <p class="exhibit-lead">Seven playable exhibits celebrating our collective shift into an AI agentic-native business. Drag, flip, tap, and explore to reach Level 30.</p>
-        </div>
-        <button class="curator-btn" data-track="foyer" type="button">▶ Listen to Foyer Intro</button>
-      </div>
-
-      <div class="portal-grid">
-        <a class="portal-tile" href="#exhibit-01">
-          <div class="portal-num"><span>EXHIBIT 01</span><span>PLAY →</span></div>
-          <div class="portal-name">The Daily AI Leap</div>
-          <div class="portal-tag">Drag the 4–5 → 28–30 builder grid</div>
-        </a>
-        <a class="portal-tile" href="#exhibit-02">
-          <div class="portal-num"><span>EXHIBIT 02</span><span>PLAY →</span></div>
-          <div class="portal-name">TechForce &amp; JR</div>
-          <div class="portal-tag">Test the live Ask JR command bar</div>
-        </a>
-        <a class="portal-tile" href="#exhibit-03">
-          <div class="portal-num"><span>EXHIBIT 03</span><span>PLAY →</span></div>
-          <div class="portal-name">Bold Connect Voice</div>
-          <div class="portal-tag">Simulate a live Retell → Jira call</div>
-        </a>
-        <a class="portal-tile" href="#exhibit-04">
-          <div class="portal-num"><span>EXHIBIT 04</span><span>PLAY →</span></div>
-          <div class="portal-name">Our Agentic OS</div>
-          <div class="portal-tag">Flip the 24/7 cloud &amp; vault stack</div>
-        </a>
-        <a class="portal-tile" href="#exhibit-05">
-          <div class="portal-num"><span>EXHIBIT 05</span><span>PLAY →</span></div>
-          <div class="portal-name">Passion Struck Win</div>
-          <div class="portal-tag">Run an autonomous Friday CRM sync</div>
-        </a>
-        <a class="portal-tile" href="#exhibit-06">
-          <div class="portal-num"><span>EXHIBIT 06</span><span>PLAY →</span></div>
-          <div class="portal-name">Craft &amp; Culture</div>
-          <div class="portal-tag">Play the holiday-card skill chime pad</div>
-        </a>
-        <a class="portal-tile" href="#exhibit-07">
-          <div class="portal-num"><span>EXHIBIT 07</span><span>PLAY →</span></div>
-          <div class="portal-name">2027 Horizon</div>
-          <div class="portal-tag">Unlock the 4 agentic-first pillars</div>
-        </a>
-      </div>
-    </section>
-
-    <!-- EXHIBIT 01: THE DAILY AI LEAP -->
-    <section id="exhibit-01" class="museum-section">
-      <div class="exhibit-head">
-        <div>
-          <div class="exhibit-kicker">Exhibit 01 // Company-Wide Culture Shift</div>
-          <h2 class="exhibit-title">From 4–5 Explorers to 28–30 Daily Builders</h2>
-          <p class="exhibit-lead">Drag the slider to watch our 2026 adoption wave light up. Tap any glowing tile to open that crew's wish.</p>
-        </div>
-        <button class="curator-btn" data-track="exhibit-01" type="button">▶ Listen to Curator</button>
-      </div>
-
-      <div class="stage-panel leap-layout">
-        <div class="slider-box">
-          <div class="slider-readout">
-            <span class="slider-big-num" id="leapNum">28–30</span>
-            <span class="slider-phase" id="leapPhase">Dec 2026 · Daily AI Builders</span>
-          </div>
-          <input class="leap-range" id="leapRange" type="range" min="4" max="30" value="28" aria-label="2026 AI adoption timeline" />
-          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--ink-dim);">
-            <span>EARLY 2026 (4–5)</span>
-            <span>DEC 2026 (28–30)</span>
-          </div>
-          <div class="chip-row">
-            <button class="stat-chip" type="button" data-insight="✓ ~6x Daily Adoption">Tap: ~6x Growth</button>
-            <button class="stat-chip" type="button" data-insight="✓ Shared Playbooks & Habits">Tap: No Playbook → Daily Habit</button>
-            <button class="stat-chip" type="button" data-insight="✓ Real Operations, Every Day">Tap: Live Ops Impact</button>
-          </div>
-        </div>
-        <div class="dot-grid-30" id="dotGrid30" aria-label="30 interactive teammate lights"></div>
-      </div>
-    </section>
-
-    <!-- EXHIBIT 02: TECHFORCE & JR -->
-    <section id="exhibit-02" class="museum-section">
-      <div class="exhibit-head">
-        <div>
-          <div class="exhibit-kicker">Exhibit 02 // Mercury Z Virtual Bench</div>
-          <h2 class="exhibit-title">TechForce &amp; JR, the AI Recruiter</h2>
-          <p class="exhibit-lead">Plain-English recruiting powered by Today briefs, structured equipment/skills tagging, and clean mass outreach.</p>
-        </div>
-        <button class="curator-btn" data-track="exhibit-02" type="button">▶ Listen to Curator</button>
-      </div>
-
-      <div class="stage-panel">
-        <div class="jr-console">
-          <div style="font-family:var(--font-mono);font-size:11px;color:var(--bb-cyan);margin-bottom:10px;letter-spacing:0.12em;">INTERACTIVE SPECIMEN // ASK JR COMMAND BAR (TAP A PROMPT)</div>
-          <div class="jr-prompts">
-            <button class="jr-prompt-btn active" data-prompt="fiber" type="button">"Fill an open fiber job by state &amp; skill"</button>
-            <button class="jr-prompt-btn" data-prompt="tags" type="button">"Show structured equipment &amp; skill tags"</button>
-            <button class="jr-prompt-btn" data-prompt="outreach" type="button">"Catch me up on outreach &amp; opt-outs"</button>
-          </div>
-          <div class="jr-output" id="jrOutput">
-            JR TODAY BRIEF // 14 matched fiber technicians verified in TX &amp; FL · 100% structured skills + equipment tags · 3 calendar holds suggested for recruiter review.
-          </div>
-        </div>
-
-        <div class="flip-grid">
-          <div class="flip-card">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div class="flip-stat">805</div>
-                <div class="flip-title">Technicians Reached</div>
-                <div class="flip-hint">Tap to flip ↻</div>
-              </div>
-              <div class="flip-face flip-back">
-                <div class="flip-title">9 Mass-Outreach Batches</div>
-                <p class="flip-desc">Coordinated outreach campaigns reached 805 technicians while keeping every opt-out cleanly respected.</p>
-              </div>
-            </div>
-          </div>
-          <div class="flip-card">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div class="flip-stat">53</div>
-                <div class="flip-title">Direct Form Replies</div>
-                <div class="flip-hint">Tap to flip ↻</div>
-              </div>
-              <div class="flip-face flip-back">
-                <div class="flip-title">In-App TechForce Form</div>
-                <p class="flip-desc">53 technicians submitted structured availability and skills directly inside TechForce through Dec 29.</p>
-              </div>
-            </div>
-          </div>
-          <div class="flip-card">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div class="flip-stat">734</div>
-                <div class="flip-title">Clean Calling List</div>
-                <div class="flip-hint">Tap to flip ↻</div>
-              </div>
-              <div class="flip-face flip-back">
-                <div class="flip-title">Opt-Out Safe Hygiene</div>
-                <p class="flip-desc">Every unsubscribe and opt-out excluded automatically so recruiters only dial verified, receptive candidates.</p>
-              </div>
-            </div>
-          </div>
-          <div class="flip-card">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div class="flip-stat">LIVE</div>
-                <div class="flip-title">Ask JR + Today Brief</div>
-                <div class="flip-hint">Tap to flip ↻</div>
-              </div>
-              <div class="flip-face flip-back">
-                <div class="flip-title">Production Tagging</div>
-                <p class="flip-desc">Structured equipment and skills tagging plus plain-English Ask JR went live in production in December.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXHIBIT 03: BOLD CONNECT VOICE -->
-    <section id="exhibit-03" class="museum-section">
-      <div class="exhibit-head">
-        <div>
-          <div class="exhibit-kicker">Exhibit 03 // AI Voice Operations</div>
-          <h2 class="exhibit-title">Bold Connect: Always-On AI Voice</h2>
-          <p class="exhibit-lead">From April transition planning into live Retell AI production, Cloud Run webhooks, and automated Jira IT tickets.</p>
-        </div>
-        <button class="curator-btn" data-track="exhibit-03" type="button">▶ Listen to Curator</button>
-      </div>
-
-      <div class="stage-panel">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-          <span style="font-family:var(--font-mono);font-size:12px;color:var(--bb-cyan);">LIVE SIGNAL ARCHITECTURE // TAP ANY STAGE OR SIMULATE</span>
-          <button class="ctrl-btn primary" id="simCallBtn" type="button">▶ Simulate Live Call</button>
-        </div>
-        <div class="pipeline-row">
-          <div class="pipe-node active">
-            <div class="pipe-step">STAGE 01</div>
-            <div class="pipe-name">Retell AI Voice</div>
-            <div class="pipe-sub">Live business lines answered 24/7.</div>
-          </div>
-          <div class="pipe-node">
-            <div class="pipe-step">STAGE 02</div>
-            <div class="pipe-name">Cloud Run Engine</div>
-            <div class="pipe-sub">Production webhook &amp; call logic.</div>
-          </div>
-          <div class="pipe-node">
-            <div class="pipe-step">STAGE 03</div>
-            <div class="pipe-name">Auto Jira Ticket</div>
-            <div class="pipe-sub">Structured IT service desk intake.</div>
-          </div>
-          <div class="pipe-node">
-            <div class="pipe-step">STAGE 04</div>
-            <div class="pipe-name">Vercel Dashboards</div>
-            <div class="pipe-sub">Real-time ops &amp; client reporting.</div>
-          </div>
-        </div>
-        <div class="jr-output" id="pipeLog">STAGE 01 // Tap "Simulate Live Call" to watch a voice call route all the way into a Jira ticket.</div>
-        <div class="chip-row">
-          <button class="stat-chip" type="button" data-insight="✓ Dec Outage: Support + Ops + Eng rallied & completed callbacks!">Tap: December Resilience Story</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXHIBIT 04: OUR AGENTIC OS -->
-    <section id="exhibit-04" class="museum-section">
-      <div class="exhibit-head">
-        <div>
-          <div class="exhibit-kicker">Exhibit 04 // Infrastructure &amp; Enablement</div>
-          <h2 class="exhibit-title">Grok Bot &amp; Our Agentic OS</h2>
-          <p class="exhibit-lead">Shared rails, encrypted vaults, internal Agent Ops documentation, and hands-on enterprise trials. Tap any card to unlock details.</p>
-        </div>
-        <button class="curator-btn" data-track="exhibit-04" type="button">▶ Listen to Curator</button>
-      </div>
-
-      <div class="flip-grid">
-        <div class="flip-card">
-          <div class="flip-inner">
-            <div class="flip-face flip-front">
-              <div class="flip-stat">24/7</div>
-              <div class="flip-title">Cloud Executive Agent</div>
-              <div class="flip-hint">Tap to flip ↻</div>
-            </div>
-            <div class="flip-face flip-back">
-              <div class="flip-title">Always-On Grok Bot</div>
-              <p class="flip-desc">Moved executive agent operations onto 24/7 cloud infrastructure with less maintenance and native computer access.</p>
-            </div>
-          </div>
-        </div>
-        <div class="flip-card">
-          <div class="flip-inner">
-            <div class="flip-face flip-front">
-              <div class="flip-stat">VAULT</div>
-              <div class="flip-title">Encrypted Guardrails</div>
-              <div class="flip-hint">Tap to flip ↻</div>
-            </div>
-            <div class="flip-face flip-back">
-              <div class="flip-title">Privacy-First Secrets</div>
-              <p class="flip-desc">Sensitive credentials protected inside encrypted vaults with human-in-the-loop approvals for external actions.</p>
-            </div>
-          </div>
-        </div>
-        <div class="flip-card">
-          <div class="flip-inner">
-            <div class="flip-face flip-front">
-              <div class="flip-stat">WIKI</div>
-              <div class="flip-title">Agent Ops Repo</div>
-              <div class="flip-hint">Tap to flip ↻</div>
-            </div>
-            <div class="flip-face flip-back">
-              <div class="flip-title">Shared Team Playbooks</div>
-              <p class="flip-desc">Internal Agent Ops repository and team wiki so every proven skill and workflow is documented and reusable.</p>
-            </div>
-          </div>
-        </div>
-        <div class="flip-card">
-          <div class="flip-inner">
-            <div class="flip-face flip-front">
-              <div class="flip-stat">TRIAL</div>
-              <div class="flip-title">Enterprise Cursor + Agents</div>
-              <div class="flip-hint">Tap to flip ↻</div>
-            </div>
-            <div class="flip-face flip-back">
-              <div class="flip-title">Nov–Dec Builder Sprint</div>
-              <p class="flip-desc">Gave builders hands-on room to test, learn, and ship real production workflows across the company.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXHIBIT 05: PASSION STRUCK WIN -->
-    <section id="exhibit-05" class="museum-section">
-      <div class="exhibit-head">
-        <div>
-          <div class="exhibit-kicker">Exhibit 05 // Autonomous Client Breakthrough</div>
-          <h2 class="exhibit-title">Passion Struck Speakers: Zero-Duplicate Win</h2>
-          <p class="exhibit-lead">From November Speaker Match Desk handover to client-approved autonomous Friday CRM uploads.</p>
-        </div>
-        <button class="curator-btn" data-track="exhibit-05" type="button">▶ Listen to Curator</button>
-      </div>
-
-      <div class="stage-panel">
-        <div class="counter-grid">
-          <div class="counter-box"><div class="counter-val" data-target="195">195</div><div class="counter-lbl">Batch 1 (W51)</div></div>
-          <div class="counter-box"><div class="counter-val" data-target="151">151</div><div class="counter-lbl">Batch 2 (W53)</div></div>
-          <div class="counter-box accent"><div class="counter-val" data-target="346">346</div><div class="counter-lbl">Dec Net-New in CRM</div></div>
-          <div class="counter-box pink"><div class="counter-val" data-target="300">300</div><div class="counter-lbl">Verified for Jan 1</div></div>
-          <div class="counter-box"><div class="counter-val" data-target="0">0</div><div class="counter-lbl">Duplicates</div></div>
-        </div>
-        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-          <button class="ctrl-btn primary" id="fridaySyncBtn" type="button">▶ Run Autonomous Friday Sync</button>
-          <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);" id="syncLog">Client approved direct weekly Friday uploads into Nutshell starting Jan 1.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXHIBIT 06: CRAFT & CULTURE -->
-    <section id="exhibit-06" class="museum-section">
-      <div class="exhibit-head">
-        <div>
-          <div class="exhibit-kicker">Exhibit 06 // Human Spirit</div>
-          <h2 class="exhibit-title">The Holiday Card That Became a Team Skill</h2>
-          <p class="exhibit-lead">Tap all three glowing chimes to play the holiday chord and reveal how creative joy became a reusable playbook for everyone.</p>
-        </div>
-        <button class="curator-btn" data-track="exhibit-06" type="button">▶ Listen to Curator</button>
-      </div>
-
-      <div class="stage-panel">
-        <div class="chime-pad">
-          <button class="chime-orb" type="button">
-            <div style="font-family:var(--font-mono);font-size:11px;color:var(--bb-cyan);">CHIME 01</div>
-            <div style="font-family:var(--font-display);font-weight:700;font-size:16px;margin-top:4px;">Interactive Greeting</div>
-            <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">Built for all 8 Bold cities</div>
-          </button>
-          <button class="chime-orb" type="button">
-            <div style="font-family:var(--font-mono);font-size:11px;color:var(--neon-pink);">CHIME 02</div>
-            <div style="font-family:var(--font-display);font-weight:700;font-size:16px;margin-top:4px;">A Teammate's Spark</div>
-            <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">"I wish I could build this too"</div>
-          </button>
-          <button class="chime-orb" type="button">
-            <div style="font-family:var(--font-mono);font-size:11px;color:var(--neon-amber);">CHIME 03</div>
-            <div style="font-family:var(--font-display);font-weight:700;font-size:16px;margin-top:4px;">Reusable Team Skill</div>
-            <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">Plain-English guide for all</div>
-          </button>
-        </div>
-        <div class="jr-output" id="chimeStatus">Tap all 3 orbs above to complete the chord.</div>
-        <div style="margin-top:16px;">
-          <a class="btn-ghost" href="https://mnjbold.github.io/bold-business-christmas-2026/" target="_blank" rel="noopener">Open the 2026 Holiday Card ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXHIBIT 07: 2027 HORIZON -->
-    <section id="exhibit-07" class="museum-section">
-      <div class="exhibit-head">
-        <div>
-          <div class="exhibit-kicker">Exhibit 07 // Approved 2027 Roadmap</div>
-          <h2 class="exhibit-title">The 2027 Horizon: Every Department Agentic-First</h2>
-          <p class="exhibit-lead">Flip all four pillars below to charge our 2027 Readiness Meter.</p>
-        </div>
-        <button class="curator-btn" data-track="exhibit-07" type="button">▶ Listen to Curator</button>
-      </div>
-
-      <div class="stage-panel">
-        <div style="margin-bottom:16px;">
-          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:12px;color:var(--bb-cyan);margin-bottom:6px;">
-            <span id="readinessLabel">0 / 4 2027 Pillars Reviewed (0%)</span>
-            <span>NEXT CHAPTER</span>
-          </div>
-          <div class="xp-bar" style="height:8px;"><div class="xp-bar-fill" id="readinessFill" style="width:0%;"></div></div>
-        </div>
-
-        <div class="flip-grid">
-          <div class="flip-card">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div class="flip-stat">MAVEN</div>
-                <div class="flip-title">ABM Pilot on Google Cloud</div>
-                <div class="flip-hint">Tap to flip ↻</div>
-              </div>
-              <div class="flip-face flip-back">
-                <div class="flip-title">Approved Dec 29</div>
-                <p class="flip-desc">Deep focus on 3–5 flagship accounts — mapping buying groups, spotting signals, and orchestrating agentic plays.</p>
-              </div>
-            </div>
-          </div>
-          <div class="flip-card">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div class="flip-stat">OPS</div>
-                <div class="flip-title">IT, HR &amp; Finance</div>
-                <div class="flip-hint">Tap to flip ↻</div>
-              </div>
-              <div class="flip-face flip-back">
-                <div class="flip-title">Agentic-First Scale</div>
-                <p class="flip-desc">Expanding proven agentic workflows across IT, HR, and Finance to lift recurring busywork off every desk.</p>
-              </div>
-            </div>
-          </div>
-          <div class="flip-card">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div class="flip-stat">KB</div>
-                <div class="flip-title">Privacy-First Knowledge</div>
-                <div class="flip-hint">Tap to flip ↻</div>
-              </div>
-              <div class="flip-face flip-back">
-                <div class="flip-title">Shared Company Brain</div>
-                <p class="flip-desc">Building a secure, privacy-first company knowledge base so answers and context flow instantly to the right teams.</p>
-              </div>
-            </div>
-          </div>
-          <div class="flip-card">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div class="flip-stat">CRM</div>
-                <div class="flip-title">Reimagined Agentic CRM</div>
-                <div class="flip-hint">Tap to flip ↻</div>
-              </div>
-              <div class="flip-face flip-back">
-                <div class="flip-title">Humans on Relationships</div>
-                <p class="flip-desc">Agents handle unstructured capture and hygiene while people stay focused on high-value human relationships.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FINALE: LIGHT THE 2027 BEACON & 30 WISHES WALL -->
-    <section id="finale" class="finale-section">
-      <div class="exhibit-kicker">Exhibition Finale // Thirty Strong</div>
-      <h2 class="exhibit-title" style="max-width:740px;margin:0 auto 14px;">A Better Workspace. Better Lives.<br />A Bolder 2027.</h2>
-      <p class="exhibit-lead" style="margin:0 auto 28px;">Every breakthrough in 2026 happened because of your curiosity, grit, and generosity.</p>
-
-      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
-        <button class="beacon-btn" id="lightBeaconBtn" type="button">★ Light the 2027 Beacon</button>
-        <button class="curator-btn" data-track="finale" type="button">▶ Listen to Closing Toast</button>
-      </div>
-      <p id="beaconMsg" style="display:none;margin-top:18px;font-family:var(--font-mono);color:var(--neon-gold);font-size:14px;">
-        ★ 2027 BEACON LIT — THANK YOU FOR MAKING 2026 UNFORGETTABLE! ★
-      </p>
-
-      <!-- 30 Team-Level Wishes Wall -->
-      <div style="margin-top:52px;text-align:left;">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-          <div>
-            <div class="exhibit-kicker" style="margin-bottom:4px;">30 Lights // Team-Level Wishes</div>
-            <h3 style="font-family:var(--font-display);font-size:24px;margin:0;">Every Crew That Made Level 30 Possible</h3>
-          </div>
-          <button class="ctrl-btn primary" id="lightAllWishesBtn" type="button">★ Light All 30 Wishes</button>
-        </div>
-        <div class="wish-wall-grid" id="wishWallGrid"></div>
-      </div>
-
-      <footer class="footer-brand">
-        <img src="assets/logos/WHITE-BB-LOGO.svg" alt="Bold Business" />
-        <div class="cities-bar">NEW YORK · TAMPA · MANILA · BOGOTA · NEW DELHI · ATLANTA · DALLAS · RALEIGH</div>
-        <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-dim);">BOLD BUSINESS // 2026 YEAR-IN-REVIEW // LEVEL 30</div>
-      </footer>
-    </section>
-  </main>
-
   <script src="assets/level30-data.js"></script>
-  <script src="assets/level30-theater.js"></script>
-  <script src="assets/museum-app.js"></script>
+  <script src="assets/bold-os.js"></script>
 </body>
 </html>
